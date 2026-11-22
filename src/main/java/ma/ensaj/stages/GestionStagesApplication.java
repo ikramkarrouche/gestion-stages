@@ -1,4 +1,4 @@
-package ma.ensaj.gestion_stages;
+package ma.ensaj.stages;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
