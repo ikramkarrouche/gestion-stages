@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Espace entreprise')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <h1 class="h3 mb-3">Espace entreprise</h1>
+    <p class="text-muted">Bienvenue <span th:text="${utilisateurConnecte.prenom}"></span>. Page en construction (Personne 2).</p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inscription')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container" style="max-width: 560px;">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h1 class="h4 mb-4 text-center">Créer un compte</h1>
+
+            <form th:action="@{/register}" th:object="${form}" method="post" novalidate>
+
+                <div class="mb-3">
+                    <label class="form-label">Je suis</label>
+                    <select th:field="*{role}" class="form-select" th:errorclass="is-invalid">
+                        <option th:value="'ETUDIANT'">Étudiant(e)</option>
+                        <option th:value="'ENTREPRISE'">Entreprise</option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{role}"></div>
+                </div>
+
+                <div class="mb-3" id="blocEntreprise">
+                    <label class="form-label">Nom de l'entreprise</label>
+                    <input type="text" th:field="*{nomEntreprise}" class="form-control" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{nomEntreprise}"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nom</label>
+                        <input type="text" th:field="*{nom}" class="form-control" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{nom}"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Prénom</label>
+                        <input type="text" th:field="*{prenom}" class="form-control" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{prenom}"></div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" th:field="*{email}" class="form-control" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{email}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Téléphone (facultatif)</label>
+                    <input type="text" th:field="*{telephone}" class="form-control">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Mot de passe</label>
+                        <input type="password" th:field="*{motDePasse}" class="form-control" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{motDePasse}"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Confirmation</label>
+                        <input type="password" th:field="*{confirmation}" class="form-control" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{confirmation}"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Créer mon compte</button>
+            </form>
+
+            <p class="text-center mt-3 mb-0">Déjà inscrit(e) ? <a th:href="@{/login}">Se connecter</a></p>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<!-- Affiche le champ "Nom de l'entreprise" seulement si on choisit Entreprise -->
+<script>
+    const selectRole = document.getElementById('role');
+    const blocEntreprise = document.getElementById('blocEntreprise');
+    function majBlocEntreprise() {
+        blocEntreprise.style.display = selectRole.value === 'ENTREPRISE' ? 'block' : 'none';
+    }
+    selectRole.addEventListener('change', majBlocEntreprise);
+    majBlocEntreprise();
+</script>
+</body>
+</html>
