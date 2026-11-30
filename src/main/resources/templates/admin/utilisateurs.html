@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Utilisateurs')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Utilisateurs</h1>
+        <button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#formNouveau">
+            <i class="bi bi-person-plus"></i> Nouveau compte admin ou responsable
+        </button>
+    </div>
+
+    <!-- Formulaire de création (caché par défaut) -->
+    <div class="collapse mb-4" id="formNouveau">
+        <div class="card card-body shadow-sm">
+            <form th:action="@{/admin/utilisateurs/nouveau}" method="post" class="row g-2">
+                <div class="col-md-2"><input name="nom" class="form-control" placeholder="Nom" required></div>
+                <div class="col-md-2"><input name="prenom" class="form-control" placeholder="Prénom" required></div>
+                <div class="col-md-3"><input type="email" name="email" class="form-control" placeholder="Email" required></div>
+                <div class="col-md-2"><input type="password" name="motDePasse" class="form-control" placeholder="Mot de passe" minlength="6" required></div>
+                <div class="col-md-2">
+                    <select name="role" class="form-select">
+                        <option value="RESPONSABLE">Responsable</option>
+                        <option value="ADMIN">Admin</option>
+                    </select>
+                </div>
+                <div class="col-md-1"><button type="submit" class="btn btn-success w-100">Créer</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Nom</th><th>Email</th><th>Rôle</th><th>Inscrit le</th><th>Statut</th><th class="text-end">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="u : ${utilisateurs}">
+                    <td th:text="${u.prenom + ' ' + u.nom}">Nom</td>
+                    <td th:text="${u.email}">email</td>
+                    <td>
+                        <form th:action="@{/admin/utilisateurs/{id}/role(id=${u.id})}" method="post" class="d-flex gap-1">
+                            <select name="role" class="form-select form-select-sm" style="width: auto;">
+                                <option th:each="r : ${roles}" th:value="${r}" th:text="${r}" th:selected="${r == u.role}"></option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-primary">OK</button>
+                        </form>
+                    </td>
+                    <td th:text="${#temporals.format(u.dateInscription, 'dd/MM/yyyy')}">date</td>
+                    <td>
+                        <span th:if="${u.actif}" class="badge bg-success">Actif</span>
+                        <span th:unless="${u.actif}" class="badge bg-secondary">Désactivé</span>
+                    </td>
+                    <td class="text-end">
+                        <form th:action="@{/admin/utilisateurs/{id}/actif(id=${u.id})}" method="post">
+                            <button type="submit" class="btn btn-sm"
+                                    th:classappend="${u.actif} ? 'btn-outline-danger' : 'btn-outline-success'"
+                                    th:text="${u.actif} ? 'Désactiver' : 'Activer'">Action</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
