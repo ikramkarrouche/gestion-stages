@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Entreprises')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <h1 class="h3 mb-4">Entreprises</h1>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Entreprise</th><th>Contact</th><th>Secteur</th><th>Adresse</th><th>Statut</th><th class="text-end">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${entreprises}">
+                    <td class="fw-semibold" th:text="${e.nomEntreprise}">Nom</td>
+                    <td>
+                        <span th:text="${e.utilisateur.prenom + ' ' + e.utilisateur.nom}">Contact</span><br>
+                        <small class="text-muted" th:text="${e.utilisateur.email}">email</small>
+                    </td>
+                    <td th:text="${e.secteur ?: '—'}">Secteur</td>
+                    <td th:text="${e.adresse ?: '—'}">Adresse</td>
+                    <td>
+                        <span th:if="${e.validee}" class="badge bg-success">Validée</span>
+                        <span th:unless="${e.validee}" class="badge bg-warning text-dark">En attente</span>
+                    </td>
+                    <td class="text-end">
+                        <form th:unless="${e.validee}" th:action="@{/admin/entreprises/{id}/valider(id=${e.id})}" method="post">
+                            <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check-lg"></i> Valider</button>
+                        </form>
+                        <form th:if="${e.validee}" th:action="@{/admin/entreprises/{id}/retirer(id=${e.id})}" method="post">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Retirer la validation</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(entreprises)}">
+                    <td colspan="6" class="text-center text-muted py-4">Aucune entreprise inscrite</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
