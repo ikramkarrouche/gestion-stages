@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Détail du stage')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container" style="max-width: 960px;">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <a th:href="@{/responsable/stages}" class="btn btn-link px-0 mb-2"><i class="bi bi-arrow-left"></i> Retour aux stages</a>
+
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h1 class="h4" th:text="${stage.candidature.offre.titre}">Offre</h1>
+                        <span class="badge fs-6"
+                              th:classappend="${stage.statut.name() == 'VALIDE'} ? 'bg-success' : (${stage.statut.name() == 'TERMINE'} ? 'bg-info text-dark' : 'bg-primary')"
+                              th:text="${stage.statut.name() == 'VALIDE'} ? 'Validé' : (${stage.statut.name() == 'TERMINE'} ? 'Terminé' : 'En cours')">Statut</span>
+                    </div>
+                    <ul class="list-unstyled mb-0">
+                        <li><strong>Étudiant :</strong>
+                            <span th:text="${stage.candidature.etudiant.utilisateur.prenom + ' ' + stage.candidature.etudiant.utilisateur.nom}"></span>
+                            (<span th:text="${stage.candidature.etudiant.utilisateur.email}"></span>)</li>
+                        <li><strong>Entreprise :</strong> <span th:text="${stage.candidature.offre.entreprise.nomEntreprise}"></span></li>
+                        <li><strong>Période :</strong>
+                            <span th:text="${stage.dateDebut != null ? #temporals.format(stage.dateDebut, 'dd/MM/yyyy') : '?'}"></span> →
+                            <span th:text="${stage.dateFin != null ? #temporals.format(stage.dateFin, 'dd/MM/yyyy') : '?'}"></span></li>
+                        <li><strong>Encadrant entreprise :</strong> <span th:text="${stage.encadrantEntreprise ?: 'Non renseigné'}"></span></li>
+                        <li><strong>Encadrant pédagogique :</strong>
+                            <span th:text="${stage.encadrantPedagogique != null ? stage.encadrantPedagogique.prenom + ' ' + stage.encadrantPedagogique.nom : 'Non attribué'}"></span></li>
+                        <li><strong>Rapport :</strong>
+                            <a th:if="${stage.rapport}" th:href="@{${stage.rapport}}" target="_blank"><i class="bi bi-file-earmark-pdf"></i> Ouvrir le rapport</a>
+                            <span th:unless="${stage.rapport}" class="text-muted">pas encore déposé</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Activités déclarées par l'étudiant</h2>
+                    <div th:each="a : ${activites}" class="border-start border-3 border-primary ps-3 mb-3">
+                        <div class="small text-muted" th:text="${a.date != null ? #temporals.format(a.date, 'dd/MM/yyyy') : ''}">date</div>
+                        <div style="white-space: pre-line;" th:text="${a.description}">Description</div>
+                    </div>
+                    <p th:if="${#lists.isEmpty(activites)}" class="text-muted mb-0">Aucune activité pour l'instant.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions du responsable -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 mb-3">Actions</h2>
+                    <form th:if="${stage.encadrantPedagogique == null}"
+                          th:action="@{/responsable/stages/{id}/prendre-en-charge(id=${stage.id})}" method="post" class="mb-2">
+                        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-person-check"></i> Prendre en charge</button>
+                    </form>
+                    <form th:if="${stage.encadrantPedagogique != null and stage.encadrantPedagogique.email == utilisateurConnecte.email and stage.statut.name() != 'VALIDE'}"
+                          th:action="@{/responsable/stages/{id}/valider(id=${stage.id})}" method="post">
+                        <button type="submit" class="btn btn-success w-100"><i class="bi bi-patch-check"></i> Valider le stage</button>
+                    </form>
+                    <p th:if="${stage.statut.name() == 'VALIDE'}" class="text-success mb-0"><i class="bi bi-check-circle"></i> Stage validé</p>
+                    <p class="small text-muted mt-3 mb-0">La validation n'est possible qu'après le dépôt du rapport par l'étudiant.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
