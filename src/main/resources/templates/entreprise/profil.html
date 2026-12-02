@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profil entreprise')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container" style="max-width: 900px;">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <h1 class="h3 mb-4">Profil de l'entreprise</h1>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    <img th:if="${entreprise.logo}" th:src="@{${entreprise.logo}}" alt="Logo"
+                         class="img-fluid mb-3" style="max-height: 140px;">
+                    <div th:unless="${entreprise.logo}" class="mb-3">
+                        <i class="bi bi-building text-secondary" style="font-size: 5rem;"></i>
+                    </div>
+                    <h2 class="h5" th:text="${entreprise.nomEntreprise}">Entreprise</h2>
+                    <span th:if="${entreprise.validee}" class="badge bg-success">Validée</span>
+                    <span th:unless="${entreprise.validee}" class="badge bg-warning text-dark">En attente de validation</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form th:action="@{/entreprise/profil}" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label">Nom de l'entreprise</label>
+                            <input name="nomEntreprise" class="form-control" th:value="${entreprise.nomEntreprise}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="4" maxlength="2000"
+                                      th:text="${entreprise.description}"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Secteur d'activité</label>
+                                <input name="secteur" class="form-control" th:value="${entreprise.secteur}" placeholder="Ex : Informatique">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Adresse</label>
+                                <input name="adresse" class="form-control" th:value="${entreprise.adresse}">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Site web</label>
+                                <input name="siteWeb" class="form-control" th:value="${entreprise.siteWeb}" placeholder="https://...">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Téléphone du contact</label>
+                                <input name="telephone" class="form-control" th:value="${entreprise.utilisateur.telephone}">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Logo (JPG ou PNG)</label>
+                            <input type="file" name="logo" class="form-control" accept="image/png, image/jpeg">
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Enregistrer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
