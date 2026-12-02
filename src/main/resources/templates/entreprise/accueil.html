@@ -3,11 +3,48 @@
 <head th:replace="~{fragments/layout :: head('Espace entreprise')}"></head>
 <body class="bg-light">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
 <main class="container">
     <div th:replace="~{fragments/layout :: alertes}"></div>
-    <h1 class="h3 mb-3">Espace entreprise</h1>
-    <p class="text-muted">Bienvenue <span th:text="${utilisateurConnecte.prenom}"></span>. Page en construction (Personne 2).</p>
+    <h1 class="h3 mb-1">Bienvenue, <span th:text="${entreprise.nomEntreprise}">Entreprise</span></h1>
+    <p class="text-muted mb-4" th:text="|Contact : ${utilisateurConnecte.prenom} ${utilisateurConnecte.nom}|"></p>
+
+    <div th:unless="${entreprise.validee}" class="alert alert-warning">
+        <i class="bi bi-hourglass-split"></i> Votre compte est en attente de validation par l'administrateur.
+        Complétez votre profil en attendant : vous pourrez publier des offres dès la validation.
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 text-center">
+                <div class="card-body">
+                    <div class="display-6 fw-bold text-primary" th:text="${nbOffres}">0</div>
+                    <div class="text-muted mb-3">offre(s) publiée(s)</div>
+                    <a th:href="@{/entreprise/offres}" class="btn btn-outline-primary btn-sm">Gérer mes offres</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-building text-primary" style="font-size: 2.5rem;"></i>
+                    <div class="text-muted mb-3">Logo, description, coordonnées</div>
+                    <a th:href="@{/entreprise/profil}" class="btn btn-outline-primary btn-sm">Mon profil</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" th:if="${entreprise.validee}">
+            <div class="card shadow-sm h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-plus-circle text-success" style="font-size: 2.5rem;"></i>
+                    <div class="text-muted mb-3">Proposer un nouveau stage</div>
+                    <a th:href="@{/entreprise/offres/nouvelle}" class="btn btn-success btn-sm">Nouvelle offre</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </main>
+
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
