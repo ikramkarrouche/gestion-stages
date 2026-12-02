@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mes candidatures')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <h1 class="h3 mb-4">Mes candidatures</h1>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Offre</th><th>Entreprise</th><th>Envoyée le</th><th>CV</th><th>Statut</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${candidatures}">
+                    <td>
+                        <a th:href="@{/etudiant/offres/{id}(id=${c.offre.id})}" class="fw-semibold" th:text="${c.offre.titre}">Titre</a>
+                    </td>
+                    <td th:text="${c.offre.entreprise.nomEntreprise}">Entreprise</td>
+                    <td th:text="${#temporals.format(c.dateCandidature, 'dd/MM/yyyy HH:mm')}">date</td>
+                    <td><a th:if="${c.cv}" th:href="@{${c.cv}}" target="_blank"><i class="bi bi-file-earmark-pdf"></i> CV</a></td>
+                    <td>
+                        <span class="badge" th:classappend="${@statutHelper.couleur(c.statut)}"
+                              th:text="${@statutHelper.libelle(c.statut)}">Envoyée</span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(candidatures)}">
+                    <td colspan="5" class="text-center text-muted py-4">
+                        Aucune candidature pour l'instant. <a th:href="@{/etudiant/offres}">Voir les offres</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

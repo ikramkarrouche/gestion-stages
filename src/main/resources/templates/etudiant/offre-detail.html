@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${offre.titre})}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container" style="max-width: 900px;">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <a th:href="@{/etudiant/offres}" class="btn btn-link px-0 mb-2"><i class="bi bi-arrow-left"></i> Retour aux offres</a>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+                <h1 class="h3" th:text="${offre.titre}">Titre</h1>
+                <span class="badge bg-primary fs-6" th:text="${offre.type}">PFE</span>
+            </div>
+            <p class="text-muted">
+                <i class="bi bi-building"></i> <span th:text="${offre.entreprise.nomEntreprise}"></span>
+                · <i class="bi bi-geo-alt"></i> <span th:text="${offre.localisation}"></span>
+            </p>
+            <ul class="list-unstyled small">
+                <li><strong>Durée :</strong> <span th:text="|${offre.dureeMois} mois|"></span></li>
+                <li><strong>Début :</strong> <span th:text="${offre.dateDebut != null ? #temporals.format(offre.dateDebut, 'dd/MM/yyyy') : 'À définir'}"></span></li>
+                <li th:if="${offre.categorie}"><strong>Domaine :</strong> <span th:text="${offre.categorie.nom}"></span></li>
+                <li><strong>Rémunération :</strong> <span th:text="${offre.remuneration != null ? offre.remuneration + ' MAD / mois' : 'Non précisée'}"></span></li>
+            </ul>
+            <h2 class="h6 mt-4">Description</h2>
+            <p style="white-space: pre-line;" th:text="${offre.description}"></p>
+            <div th:if="${offre.competencesRequises}">
+                <h2 class="h6">Compétences requises</h2>
+                <p style="white-space: pre-line;" th:text="${offre.competencesRequises}"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Candidature -->
+    <div th:if="${dejaPostule}" class="alert alert-info">
+        <i class="bi bi-check-circle"></i> Vous avez déjà postulé à cette offre.
+        <a th:href="@{/etudiant/candidatures}">Voir mes candidatures</a>
+    </div>
+
+    <div th:unless="${dejaPostule}" class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="h5 mb-3">Postuler</h2>
+            <form th:action="@{/etudiant/offres/{id}/postuler(id=${offre.id})}" method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label">Lettre de motivation</label>
+                    <textarea name="lettreMotivation" class="form-control" rows="6" maxlength="3000" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">CV (PDF)</label>
+                    <input type="file" name="cv" class="form-control" accept="application/pdf">
+                    <div class="form-text" th:if="${profil != null and profil.cv != null}">
+                        Facultatif : si vous n'en joignez pas, le CV de votre profil sera utilisé.
+                    </div>
+                    <div class="form-text text-danger" th:if="${profil == null or profil.cv == null}">
+                        Vous n'avez pas de CV dans votre profil : joignez-en un ici.
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success"><i class="bi bi-send"></i> Envoyer ma candidature</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
