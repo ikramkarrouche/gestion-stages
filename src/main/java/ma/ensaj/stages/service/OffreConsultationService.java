@@ -1,7 +1,9 @@
 package ma.ensaj.stages.service;
 
 import lombok.RequiredArgsConstructor;
+import ma.ensaj.stages.entity.ModeTravail;
 import ma.ensaj.stages.entity.OffreStage;
+import ma.ensaj.stages.entity.TypeStage;
 import ma.ensaj.stages.repository.CandidatureRepository;
 import ma.ensaj.stages.repository.OffreStageRepository;
 import ma.ensaj.stages.repository.ProfilEtudiantRepository;
@@ -18,9 +20,10 @@ public class OffreConsultationService {
     private final ProfilEtudiantRepository profilEtudiantRepository;
 
     public List<OffreStage> rechercher(String motCle, Long categorieId, String localisation,
-                                       Integer dureeMax, String nomEntreprise) {
+                                       Integer dureeMax, String nomEntreprise, TypeStage type,
+                                       ModeTravail modeTravail, String niveauEtudes) {
         return offreStageRepository.rechercher(vide(motCle), categorieId, vide(localisation),
-                dureeMax, vide(nomEntreprise));
+                dureeMax, vide(nomEntreprise), type, modeTravail, vide(niveauEtudes));
     }
 
     // Une offre est visible si elle est active et si son entreprise est validée

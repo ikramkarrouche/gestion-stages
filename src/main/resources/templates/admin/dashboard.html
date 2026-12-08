@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Tableau de bord')}"></head>
-<body class="bg-light">
+<body class="bg-light workspace-page admin-page admin-dashboard">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container">
@@ -34,11 +34,12 @@
 <script th:inline="javascript">
     const libelles = /*[[${statutsLabels}]]*/ [];
     const valeurs = /*[[${statutsValeurs}]]*/ [];
+    const couleurPrimaire = getComputedStyle(document.documentElement).getPropertyValue('--brand-blue').trim();
     new Chart(document.getElementById('graphiqueCandidatures'), {
         type: 'bar',
         data: {
             labels: libelles,
-            datasets: [{ label: 'Candidatures', data: valeurs, backgroundColor: '#0d6efd' }]
+            datasets: [{ label: 'Candidatures', data: valeurs, backgroundColor: couleurPrimaire }]
         },
         options: {
             plugins: { legend: { display: false } },

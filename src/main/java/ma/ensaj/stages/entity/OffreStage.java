@@ -41,6 +41,11 @@ public class OffreStage {
     @Enumerated(EnumType.STRING)
     private TypeStage type;
 
+    @Enumerated(EnumType.STRING)
+    private ModeTravail modeTravail = ModeTravail.SUR_SITE;
+
+    private String niveauEtudes;
+
     @ManyToOne
     @JoinColumn(name = "categorie_id")
     private Categorie categorie;

@@ -9,5 +9,4 @@ class GestionStagesApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
 }

@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Mes offres')}"></head>
-<body class="bg-light">
+<body class="bg-light workspace-page company-page company-offers">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container">
     <div th:replace="~{fragments/layout :: alertes}"></div>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0">Mes offres</h1>
+    <header class="workspace-page-heading">
+        <div>
+            <span class="workspace-eyebrow">Espace recrutement</span>
+            <h1 class="h3">Mes offres</h1>
+            <p>Publiez vos opportunités et suivez leur visibilité auprès des étudiants.</p>
+        </div>
         <a th:if="${entreprise.validee}" th:href="@{/entreprise/offres/nouvelle}" class="btn btn-primary">
             <i class="bi bi-plus-lg"></i> Nouvelle offre
         </a>
-    </div>
+    </header>
 
     <div th:unless="${entreprise.validee}" class="alert alert-warning">
         <i class="bi bi-hourglass-split"></i> Votre compte entreprise est en attente de validation par l'administrateur.

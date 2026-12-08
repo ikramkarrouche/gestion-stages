@@ -10,7 +10,7 @@ public class HomeController {
 
     @GetMapping("/")
     public String racine() {
-        return "redirect:/dashboard";
+        return "accueil";
     }
 
     @GetMapping("/dashboard")

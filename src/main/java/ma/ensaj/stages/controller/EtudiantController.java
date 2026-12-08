@@ -1,6 +1,7 @@
 package ma.ensaj.stages.controller;
 
 import lombok.RequiredArgsConstructor;
+import ma.ensaj.stages.dto.ProfilEtudiantForm;
 import ma.ensaj.stages.service.EtudiantService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -30,17 +31,12 @@ public class EtudiantController {
 
     @PostMapping("/profil")
     public String enregistrerProfil(Principal principal,
-                                    @RequestParam("nom") String nom,
-                                    @RequestParam("prenom") String prenom,
-                                    @RequestParam(value = "telephone", required = false) String telephone,
-                                    @RequestParam(value = "formation", required = false) String formation,
-                                    @RequestParam(value = "niveauEtudes", required = false) String niveauEtudes,
+                                    @ModelAttribute ProfilEtudiantForm form,
                                     @RequestParam(value = "photo", required = false) MultipartFile photo,
                                     @RequestParam(value = "cv", required = false) MultipartFile cv,
                                     RedirectAttributes ra) {
         try {
-            etudiantService.mettreAJourProfil(principal.getName(), nom, prenom, telephone,
-                    formation, niveauEtudes, photo, cv);
+            etudiantService.mettreAJourProfil(principal.getName(), form, photo, cv);
             ra.addFlashAttribute("succes", "Profil enregistré");
         } catch (IllegalArgumentException | IllegalStateException e) {
             ra.addFlashAttribute("erreur", e.getMessage());

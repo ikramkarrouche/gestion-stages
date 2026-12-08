@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<article th:fragment="stagiaireCard(profil)" class="card candidate-card h-100">
+    <div class="card-body">
+        <div class="candidate-card-header">
+            <img th:if="${profil.photo != null and !#strings.isEmpty(profil.photo)}"
+                 th:src="@{${profil.photo}}" th:alt="|Photo de ${profil.utilisateur.prenom} ${profil.utilisateur.nom}|"
+                 class="candidate-avatar">
+            <span th:unless="${profil.photo != null and !#strings.isEmpty(profil.photo)}" class="candidate-avatar candidate-avatar-fallback">
+                <i class="bi bi-person"></i>
+            </span>
+            <div class="candidate-heading">
+                <h2 class="h5" th:text="${profil.utilisateur.prenom + ' ' + profil.utilisateur.nom}">Nom Prénom</h2>
+                <p th:if="${profil.etablissement}" th:text="${profil.etablissement}">Établissement</p>
+            </div>
+            <span class="badge text-bg-success candidate-availability"
+                  th:if="${profil.disponibilite}" th:text="${profil.disponibilite}">Disponible</span>
+        </div>
+
+        <div class="candidate-summary">
+            <span th:if="${profil.niveauEtudes}" class="candidate-pill" th:text="${profil.niveauEtudes}">Bac+4</span>
+            <span th:if="${profil.specialite}" class="candidate-pill candidate-pill-blue" th:text="${profil.specialite}">Informatique</span>
+            <span th:if="${profil.typeStageRecherche}" class="candidate-pill candidate-pill-orange"
+                  th:text="${profil.typeStageRecherche == 'PFE' ? 'PFE' : (profil.typeStageRecherche == 'TECHNIQUE' ? 'Stage technique' : 'Stage d’observation')}">Type de stage</span>
+        </div>
+
+        <p class="candidate-description" th:if="${profil.description}" th:text="${profil.description}">Description du profil</p>
+        <p class="candidate-description text-muted" th:unless="${profil.description}">
+            Consultez les compétences du profil et échangez avec le stagiaire à propos de son projet.
+        </p>
+
+        <div class="candidate-card-meta">
+            <span th:if="${profil.formation}"><i class="bi bi-mortarboard"></i><span th:text="${profil.formation}">Formation</span></span>
+            <span th:if="${profil.ville}">
+                <i class="bi bi-geo-alt"></i><span th:text="${profil.ville}">Ville</span>
+                <span th:if="${profil.mobilite}" class="candidate-mobility">· Mobile</span>
+            </span>
+        </div>
+
+        <div class="candidate-skills" th:if="${!profil.competences.isEmpty()}">
+            <span th:each="competence : ${profil.competences}" class="candidate-skill" th:text="${competence.nom}">Compétence</span>
+        </div>
+    </div>
+</article>
+
+<article th:fragment="entrepriseCard(entreprise)" class="card company-directory-card h-100">
+    <div class="company-cover" aria-hidden="true">
+        <span class="company-cover-mark"><i class="bi bi-buildings"></i></span>
+    </div>
+    <div class="card-body">
+        <div class="company-card-heading">
+            <img th:if="${entreprise.logo != null and !#strings.isEmpty(entreprise.logo)}"
+                 th:src="@{${entreprise.logo}}" th:alt="|Logo ${entreprise.nomEntreprise}|" class="company-directory-logo">
+            <span th:unless="${entreprise.logo != null and !#strings.isEmpty(entreprise.logo)}" class="company-directory-logo company-logo-fallback">
+                <i class="bi bi-building"></i>
+            </span>
+            <div class="company-card-title">
+                <h2 class="h5" th:text="${entreprise.nomEntreprise}">Entreprise</h2>
+                <span class="company-verified"><i class="bi bi-patch-check-fill"></i> Vérifiée</span>
+            </div>
+        </div>
+
+        <div class="company-card-tags">
+            <span class="company-sector" th:if="${entreprise.secteur}" th:text="${entreprise.secteur}">Secteur</span>
+            <span class="company-recruiting" th:if="${entreprise.offresActives > 0}">
+                <span class="recruiting-dot"></span> Recrute
+            </span>
+        </div>
+
+        <p class="company-directory-description" th:if="${entreprise.description}" th:text="${entreprise.description}">Description de l'entreprise</p>
+        <p class="company-directory-description text-muted" th:unless="${entreprise.description}">
+            Découvrez les opportunités proposées par cette entreprise.
+        </p>
+
+        <div class="company-directory-footer">
+            <span th:if="${entreprise.adresse}"><i class="bi bi-geo-alt"></i><span th:text="${entreprise.adresse}">Ville</span></span>
+            <span class="company-offer-count">
+                <strong th:text="${entreprise.offresActives}">0</strong>
+                <span th:text="${entreprise.offresActives == 1 ? 'offre active' : 'offres actives'}">offres actives</span>
+            </span>
+        </div>
+    </div>
+</article>
+
+</body>
+</html>

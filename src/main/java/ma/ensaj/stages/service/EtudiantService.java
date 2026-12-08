@@ -2,6 +2,7 @@ package ma.ensaj.stages.service;
 
 import lombok.RequiredArgsConstructor;
 import ma.ensaj.stages.entity.Competence;
+import ma.ensaj.stages.dto.ProfilEtudiantForm;
 import ma.ensaj.stages.entity.ProfilEtudiant;
 import ma.ensaj.stages.entity.Utilisateur;
 import ma.ensaj.stages.repository.CompetenceRepository;
@@ -26,22 +27,33 @@ public class EtudiantService {
     }
 
     @Transactional
-    public void mettreAJourProfil(String email, String nom, String prenom, String telephone,
-                                  String formation, String niveauEtudes,
+    public void mettreAJourProfil(String email, ProfilEtudiantForm form,
                                   MultipartFile photo, MultipartFile cv) {
-        if (nom == null || nom.isBlank() || prenom == null || prenom.isBlank()) {
+        if (form.getNom() == null || form.getNom().isBlank()
+                || form.getPrenom() == null || form.getPrenom().isBlank()) {
             throw new IllegalArgumentException("Le nom et le prénom sont obligatoires");
+        }
+        if (form.getDescription() != null && form.getDescription().length() > 1200) {
+            throw new IllegalArgumentException("La description ne doit pas dépasser 1200 caractères");
         }
         ProfilEtudiant profil = profilDe(email);
 
         Utilisateur u = profil.getUtilisateur();
-        u.setNom(nom.trim());
-        u.setPrenom(prenom.trim());
-        u.setTelephone(telephone);
+        u.setNom(form.getNom().trim());
+        u.setPrenom(form.getPrenom().trim());
+        u.setTelephone(form.getTelephone());
         utilisateurRepository.save(u);
 
-        profil.setFormation(formation);
-        profil.setNiveauEtudes(niveauEtudes);
+        profil.setFormation(form.getFormation());
+        profil.setNiveauEtudes(form.getNiveauEtudes());
+        profil.setEtablissement(form.getEtablissement());
+        profil.setSpecialite(form.getSpecialite());
+        profil.setDescription(form.getDescription());
+        profil.setVille(form.getVille());
+        profil.setMobilite(form.isMobilite());
+        profil.setDisponibilite(form.getDisponibilite());
+        profil.setTypeStageRecherche(form.getTypeStageRecherche());
+        profil.setVisibleAuxEntreprises(form.isVisibleAuxEntreprises());
 
         // Les fichiers ne sont remplacés que si l'étudiant en a choisi un nouveau
         String cheminPhoto = fileStorageService.enregistrer(photo, "photos", ".jpg", ".jpeg", ".png");

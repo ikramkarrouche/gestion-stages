@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Stagiaires')}"></head>
+<body class="bg-light workspace-page company-page company-stages">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <header class="page-heading">
+        <span class="eyebrow">Suivi des stages</span>
+        <h1 class="h3">Mes stagiaires</h1>
+        <p>Consultez les stages en cours et renseignez leur période ainsi que leur encadrant.</p>
+    </header>
+
+    <div class="card stage-record" th:each="s : ${stages}">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                    <h2 class="h6 mb-0" th:text="${s.candidature.etudiant.utilisateur.prenom + ' ' + s.candidature.etudiant.utilisateur.nom}">Étudiant</h2>
+                    <small class="stage-meta" th:text="${s.candidature.offre.titre}">Offre</small>
+                </div>
+                <span class="badge"
+                      th:classappend="${s.statut.name() == 'VALIDE'} ? 'bg-success' : (${s.statut.name() == 'TERMINE'} ? 'bg-info text-dark' : 'bg-primary')"
+                      th:text="${s.statut.name() == 'VALIDE'} ? 'Validé' : (${s.statut.name() == 'TERMINE'} ? 'Terminé' : 'En cours')">Statut</span>
+            </div>
+            <form th:action="@{/entreprise/stages/{id}(id=${s.id})}" method="post" class="row g-3 align-items-end mt-2">
+                <div class="col-md-4">
+                    <label class="form-label" th:for="|encadrant-${s.id}|">Encadrant entreprise</label>
+                    <input name="encadrantEntreprise" th:id="|encadrant-${s.id}|" class="form-control" th:value="${s.encadrantEntreprise}" placeholder="Nom et prénom">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" th:for="|debut-${s.id}|">Début</label>
+                    <input type="date" name="dateDebut" th:id="|debut-${s.id}|" class="form-control" th:value="${s.dateDebut}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" th:for="|fin-${s.id}|">Fin</label>
+                    <input type="date" name="dateFin" th:id="|fin-${s.id}|" class="form-control" th:value="${s.dateFin}">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100"><i class="bi bi-check2"></i> Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(stages)}" class="empty-state">
+        <i class="bi bi-mortarboard"></i>
+        <p>Aucun stagiaire pour l'instant</p>
+        <span>Un stage apparaîtra ici dès qu'une candidature sera acceptée.</span>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Notifications')}"></head>
+<body class="bg-light workspace-page">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container notification-page">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <header class="workspace-page-heading">
+        <div>
+            <span class="workspace-eyebrow">Restez informé</span>
+            <h1 class="h2">Notifications</h1>
+            <p>Les nouvelles candidatures et les changements de statut apparaissent ici.</p>
+        </div>
+        <span class="workspace-heading-icon"><i class="bi bi-bell"></i></span>
+    </header>
+
+    <section class="notification-list" aria-label="Vos notifications">
+        <article th:each="notification : ${notifications}" class="notification-card"
+                 th:classappend="${notification.lue} ? '' : ' notification-unread'">
+            <span class="notification-icon"><i class="bi bi-bell"></i></span>
+            <div class="notification-content">
+                <p th:text="${notification.message}">Message de notification</p>
+                <time th:datetime="${notification.dateCreation}"
+                      th:text="${#temporals.format(notification.dateCreation, 'dd/MM/yyyy à HH:mm')}">Date</time>
+            </div>
+            <div class="notification-actions">
+                <a th:href="@{${notification.lien}}" class="btn btn-sm btn-outline-primary">Consulter</a>
+                <form th:if="${!notification.lue}" th:action="@{/notifications/{id}/lue(id=${notification.id})}" method="post">
+                    <button type="submit" class="btn btn-sm btn-link">Marquer comme lue</button>
+                </form>
+                <span th:if="${notification.lue}" class="notification-read-label">Lue</span>
+            </div>
+        </article>
+    </section>
+
+    <div th:if="${#lists.isEmpty(notifications)}" class="offer-empty-state">
+        <span><i class="bi bi-bell-slash"></i></span>
+        <h2>Vous êtes à jour</h2>
+        <p>Vous n'avez pas encore de notification.</p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

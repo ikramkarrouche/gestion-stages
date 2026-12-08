@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(${offre.titre})}"></head>
-<body class="bg-light">
+<body class="bg-light workspace-page student-page student-offer-detail">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container" style="max-width: 900px;">
@@ -12,7 +12,16 @@
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-start">
                 <h1 class="h3" th:text="${offre.titre}">Titre</h1>
-                <span class="badge bg-primary fs-6" th:text="${offre.type}">PFE</span>
+                <div class="d-flex align-items-center gap-2">
+                    <form th:action="@{/etudiant/favoris/{id}(id=${offre.id})}" method="post">
+                        <input type="hidden" name="retour" value="offres">
+                        <button type="submit" class="btn btn-outline-secondary"
+                                th:attr="aria-label=${favoris.contains(offre.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}">
+                            <i class="bi" th:classappend="${favoris.contains(offre.id)} ? 'bi-heart-fill text-danger' : 'bi-heart'"></i>
+                        </button>
+                    </form>
+                    <span class="badge bg-primary fs-6" th:text="${offre.type}">PFE</span>
+                </div>
             </div>
             <p class="text-muted">
                 <i class="bi bi-building"></i> <span th:text="${offre.entreprise.nomEntreprise}"></span>

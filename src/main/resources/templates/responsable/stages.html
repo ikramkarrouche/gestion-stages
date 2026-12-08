@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Stages')}"></head>
+<body class="bg-light workspace-page supervisor-page supervisor-stages">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <h1 class="h3 mb-4">Stages des étudiants</h1>
+
+    <!-- Filtre par statut -->
+    <div class="btn-group mb-3">
+        <a th:href="@{/responsable/stages}" class="btn btn-sm"
+           th:classappend="${statutChoisi == null} ? 'btn-primary' : 'btn-outline-primary'">Tous</a>
+        <a th:each="st : ${statuts}" th:href="@{/responsable/stages(statut=${st})}" class="btn btn-sm"
+           th:classappend="${st == statutChoisi} ? 'btn-primary' : 'btn-outline-primary'"
+           th:text="${st.name() == 'EN_COURS'} ? 'En cours' : (${st.name() == 'TERMINE'} ? 'Terminés' : 'Validés')">Statut</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Étudiant</th><th>Offre</th><th>Entreprise</th><th>Période</th>
+                    <th>Encadrant pédagogique</th><th>Statut</th><th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${stages}">
+                    <td th:text="${s.candidature.etudiant.utilisateur.prenom + ' ' + s.candidature.etudiant.utilisateur.nom}">Étudiant</td>
+                    <td th:text="${s.candidature.offre.titre}">Offre</td>
+                    <td th:text="${s.candidature.offre.entreprise.nomEntreprise}">Entreprise</td>
+                    <td class="small">
+                        <span th:text="${s.dateDebut != null ? #temporals.format(s.dateDebut, 'dd/MM/yyyy') : '?'}"></span>
+                        → <span th:text="${s.dateFin != null ? #temporals.format(s.dateFin, 'dd/MM/yyyy') : '?'}"></span>
+                    </td>
+                    <td th:text="${s.encadrantPedagogique != null ? s.encadrantPedagogique.prenom + ' ' + s.encadrantPedagogique.nom : 'Non attribué'}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${s.statut.name() == 'VALIDE'} ? 'bg-success' : (${s.statut.name() == 'TERMINE'} ? 'bg-info text-dark' : 'bg-primary')"
+                              th:text="${s.statut.name() == 'VALIDE'} ? 'Validé' : (${s.statut.name() == 'TERMINE'} ? 'Terminé' : 'En cours')">Statut</span>
+                    </td>
+                    <td class="text-end">
+                        <a th:href="@{/responsable/stages/{id}(id=${s.id})}" class="btn btn-sm btn-outline-primary">Voir</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(stages)}">
+                    <td colspan="7" class="text-center text-muted py-4">Aucun stage</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Mes candidatures')}"></head>
-<body class="bg-light">
+<body class="bg-light workspace-page student-page student-applications">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container">
     <div th:replace="~{fragments/layout :: alertes}"></div>
-    <h1 class="h3 mb-4">Mes candidatures</h1>
+    <header class="workspace-page-heading">
+        <div>
+            <span class="workspace-eyebrow">Votre suivi</span>
+            <h1 class="h3">Mes candidatures</h1>
+            <p>Retrouvez les réponses des entreprises et l'avancement de chaque demande.</p>
+        </div>
+        <span class="workspace-heading-icon workspace-heading-green"><i class="bi bi-send-check"></i></span>
+    </header>
 
     <div class="card shadow-sm">
         <div class="table-responsive">

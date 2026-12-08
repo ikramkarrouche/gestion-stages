@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trouvez votre prochain stage')}"></head>
+<body class="landing-page">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main>
+    <section class="container landing-hero">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="landing-eyebrow"><i class="bi bi-stars"></i> Votre avenir professionnel commence ici</span>
+                <h1 class="landing-title">Le stage qui vous ressemble, <span>à portée de clic.</span></h1>
+                <p class="landing-description">
+                    Découvrez des opportunités de stage et de PFE, candidatez simplement
+                    et suivez votre parcours au même endroit.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a th:if="${utilisateurConnecte == null}" th:href="@{/register}" class="btn btn-primary btn-lg landing-primary">
+                        Créer mon compte <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a th:if="${utilisateurConnecte != null}" th:href="@{/dashboard}" class="btn btn-primary btn-lg landing-primary">
+                        Accéder à mon espace <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a th:if="${utilisateurConnecte == null}" th:href="@{/login}" class="btn btn-outline-secondary btn-lg landing-secondary">
+                        Se connecter
+                    </a>
+                </div>
+                <div class="landing-trust mt-4">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Une plateforme simple pour les étudiants et les entreprises
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="landing-visual">
+                    <div class="visual-orbit orbit-one"></div>
+                    <div class="visual-orbit orbit-two"></div>
+                    <div class="visual-card">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <img th:src="@{/images/stagehub-logo.svg}" alt="" width="48" height="48">
+                            <div>
+                                <span class="visual-label">Votre parcours</span>
+                                <h2 class="h5 mb-0">Cap sur votre prochain stage</h2>
+                            </div>
+                        </div>
+                        <div class="visual-step">
+                            <span class="step-icon"><i class="bi bi-search"></i></span>
+                            <div><strong>Explorez</strong><small>Des offres adaptées à votre projet</small></div>
+                            <i class="bi bi-check-circle-fill step-check"></i>
+                        </div>
+                        <div class="visual-connector"></div>
+                        <div class="visual-step">
+                            <span class="step-icon step-icon-green"><i class="bi bi-send"></i></span>
+                            <div><strong>Candidatez</strong><small>Présentez votre profil aux recruteurs</small></div>
+                            <i class="bi bi-arrow-up-right step-arrow"></i>
+                        </div>
+                        <div class="visual-connector"></div>
+                        <div class="visual-step">
+                            <span class="step-icon step-icon-gold"><i class="bi bi-flag"></i></span>
+                            <div><strong>Avancez</strong><small>Suivez vos candidatures en un seul endroit</small></div>
+                            <i class="bi bi-circle step-pending"></i>
+                        </div>
+                        <div class="visual-progress"><span></span></div>
+                        <div class="visual-caption">Chaque étape vous rapproche de votre objectif.</div>
+                    </div>
+                    <div class="visual-badge"><i class="bi bi-mortarboard-fill"></i><span>Apprendre<br>en pratiquant</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-features">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <span class="landing-section-label">Une expérience pensée pour vous</span>
+                <h2 class="landing-section-title">Tout le parcours, au même endroit</h2>
+                <p class="landing-section-description">Les bons outils pour transformer une recherche de stage en expérience concrète.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <article class="feature-card h-100">
+                        <span class="feature-icon"><i class="bi bi-compass"></i></span>
+                        <h3>Découvrez des offres</h3>
+                        <p>Parcourez les propositions de stage et trouvez celles qui correspondent à vos objectifs.</p>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="feature-card h-100">
+                        <span class="feature-icon feature-icon-green"><i class="bi bi-send-check"></i></span>
+                        <h3>Candidatez facilement</h3>
+                        <p>Présentez votre candidature et retrouvez son évolution depuis votre espace personnel.</p>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="feature-card h-100">
+                        <span class="feature-icon feature-icon-gold"><i class="bi bi-buildings"></i></span>
+                        <h3>Recrutez vos talents</h3>
+                        <p>Les entreprises publient leurs offres et suivent les candidatures depuis un espace dédié.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container landing-cta text-center">
+        <h2>Prêt à donner un nouvel élan à votre parcours&nbsp;?</h2>
+        <p>Rejoignez StageHub et faites le premier pas vers votre prochaine expérience.</p>
+        <a th:if="${utilisateurConnecte == null}" th:href="@{/register}" class="btn btn-primary landing-primary">
+            Commencer maintenant <i class="bi bi-arrow-right"></i>
+        </a>
+        <a th:if="${utilisateurConnecte != null}" th:href="@{/dashboard}" class="btn btn-primary landing-primary">
+            Ouvrir mon espace <i class="bi bi-arrow-right"></i>
+        </a>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

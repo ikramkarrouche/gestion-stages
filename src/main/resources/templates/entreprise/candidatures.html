@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Candidatures reçues')}"></head>
+<body class="bg-light workspace-page company-page company-applications">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container" style="max-width: 960px;">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <a th:href="@{/entreprise/offres}" class="btn btn-link px-0 mb-2"><i class="bi bi-arrow-left"></i> Retour à mes offres</a>
+    <header class="workspace-page-heading">
+        <div>
+            <span class="workspace-eyebrow">Candidatures reçues</span>
+            <h1 class="h3" th:text="${offre.titre}">Offre</h1>
+            <p>Consultez les profils et faites avancer les candidatures pour cette offre.</p>
+        </div>
+        <span class="workspace-heading-icon workspace-heading-green"><i class="bi bi-people"></i></span>
+    </header>
+
+    <div class="card shadow-sm mb-3" th:each="c : ${candidatures}">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h2 class="h6 mb-0" th:text="${c.etudiant.utilisateur.prenom + ' ' + c.etudiant.utilisateur.nom}">Étudiant</h2>
+                    <small class="text-muted">
+                        <span th:text="${c.etudiant.utilisateur.email}">email</span> ·
+                        <span th:text="${c.etudiant.formation ?: 'Formation non renseignée'}">Formation</span>
+                        <span th:if="${c.etudiant.niveauEtudes}" th:text="|(${c.etudiant.niveauEtudes})|"></span>
+                    </small>
+                </div>
+                <span class="badge" th:classappend="${@statutHelper.couleur(c.statut)}"
+                      th:text="${@statutHelper.libelle(c.statut)}">Statut</span>
+            </div>
+
+            <p class="small text-muted mt-1 mb-2" th:text="|Reçue le ${#temporals.format(c.dateCandidature, 'dd/MM/yyyy à HH:mm')}|"></p>
+
+            <div class="mb-2">
+                <span th:each="comp : ${c.etudiant.competences}" class="badge bg-light text-dark border me-1" th:text="${comp.nom}">Java</span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a th:if="${c.cv}" th:href="@{${c.cv}}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-file-earmark-pdf"></i> CV
+                </a>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse"
+                        th:data-bs-target="|#lettre${c.id}|">
+                    <i class="bi bi-envelope-open"></i> Lettre de motivation
+                </button>
+            </div>
+            <div class="collapse mt-2" th:id="|lettre${c.id}|">
+                <div class="card card-body bg-light small" style="white-space: pre-line;" th:text="${c.lettreMotivation}">Lettre</div>
+            </div>
+
+            <form th:unless="${c.statut.name() == 'ACCEPTEE'}" th:action="@{/entreprise/candidatures/{id}/statut(id=${c.id})}"
+                  method="post" class="d-flex gap-2 mt-3">
+                <input type="hidden" name="offreId" th:value="${offre.id}">
+                <select name="statut" class="form-select form-select-sm" style="width: auto;">
+                    <option th:each="st : ${statuts}" th:value="${st}" th:text="${@statutHelper.libelle(st)}"
+                            th:selected="${st == c.statut}"></option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-primary"
+                        onclick="return this.form.statut.value !== 'ACCEPTEE' || confirm('Accepter ce candidat ? Le stage sera créé et le statut ne pourra plus changer.');">
+                    Changer le statut
+                </button>
+            </form>
+            <p th:if="${c.statut.name() == 'ACCEPTEE'}" class="text-success small mt-3 mb-0">
+                <i class="bi bi-check-circle"></i> Candidature acceptée : le stage a été créé.
+            </p>
+        </div>
+    </div>
+
+    <p th:if="${#lists.isEmpty(candidatures)}" class="text-center text-muted py-5">Aucune candidature pour cette offre.</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
