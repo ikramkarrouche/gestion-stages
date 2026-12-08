@@ -1,19 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Mon stage')}"></head>
-<body class="bg-light workspace-page student-page student-stage">
+<body class="bg-light">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container" style="max-width: 960px;">
     <div th:replace="~{fragments/layout :: alertes}"></div>
-    <header class="workspace-page-heading">
-        <div>
-            <span class="workspace-eyebrow">Expérience professionnelle</span>
-            <h1 class="h3">Mon stage</h1>
-            <p>Suivez votre période de stage, vos activités et le dépôt de votre rapport.</p>
-        </div>
-        <span class="workspace-heading-icon workspace-heading-amber"><i class="bi bi-mortarboard"></i></span>
-    </header>
+    <h1 class="h3 mb-4">Mon stage</h1>
 
     <!-- Pas encore de stage -->
     <div th:if="${stage == null}" class="alert alert-info">

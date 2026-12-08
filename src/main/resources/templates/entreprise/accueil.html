@@ -1,16 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Espace entreprise')}"></head>
-<body class="bg-light workspace-page company-page company-dashboard">
+<body class="bg-light">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container">
     <div th:replace="~{fragments/layout :: alertes}"></div>
-    <header class="workspace-welcome">
-        <span class="workspace-eyebrow">Espace partenaire</span>
-        <h1 class="h2">Bienvenue, <span th:text="${entreprise.nomEntreprise}">Entreprise</span></h1>
-        <p th:text="|Contact : ${utilisateurConnecte.prenom} ${utilisateurConnecte.nom}|">Contact</p>
-    </header>
+    <h1 class="h3 mb-1">Bienvenue, <span th:text="${entreprise.nomEntreprise}">Entreprise</span></h1>
+    <p class="text-muted mb-4" th:text="|Contact : ${utilisateurConnecte.prenom} ${utilisateurConnecte.nom}|"></p>
 
     <div th:unless="${entreprise.validee}" class="alert alert-warning">
         <i class="bi bi-hourglass-split"></i> Votre compte est en attente de validation par l'administrateur.

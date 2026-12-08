@@ -1,19 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Profil entreprise')}"></head>
-<body class="bg-light workspace-page company-page company-profile">
+<body class="bg-light">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container" style="max-width: 900px;">
     <div th:replace="~{fragments/layout :: alertes}"></div>
-    <header class="workspace-page-heading">
-        <div>
-            <span class="workspace-eyebrow">Présence entreprise</span>
-            <h1 class="h3">Profil de l'entreprise</h1>
-            <p>Présentez votre activité aux candidats et maintenez vos coordonnées à jour.</p>
-        </div>
-        <span class="workspace-heading-icon workspace-heading-green"><i class="bi bi-buildings"></i></span>
-    </header>
+    <h1 class="h3 mb-4">Profil de l'entreprise</h1>
 
     <div class="row g-4">
         <div class="col-md-4">
