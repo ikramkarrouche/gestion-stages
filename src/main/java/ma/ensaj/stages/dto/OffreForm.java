@@ -3,6 +3,7 @@ package ma.ensaj.stages.dto;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
+import ma.ensaj.stages.entity.ModeTravail;
 import ma.ensaj.stages.entity.TypeStage;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -40,6 +41,11 @@ public class OffreForm {
 
     @NotNull(message = "Choisissez un type de stage")
     private TypeStage type;
+
+    @NotNull(message = "Choisissez un mode de travail")
+    private ModeTravail modeTravail = ModeTravail.SUR_SITE;
+
+    private String niveauEtudes;
 
     private Long categorieId;      // facultative
 }

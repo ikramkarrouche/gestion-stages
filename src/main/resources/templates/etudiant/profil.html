@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Mon profil')}"></head>
-<body class="bg-light">
+<body class="bg-light workspace-page student-page student-profile">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container">
     <div th:replace="~{fragments/layout :: alertes}"></div>
-    <h1 class="h3 mb-4">Mon profil</h1>
+    <header class="workspace-page-heading">
+        <div>
+            <span class="workspace-eyebrow">Votre profil professionnel</span>
+            <h1 class="h3">Mon profil</h1>
+            <p>Présentez vos compétences et gardez vos informations et votre CV à jour.</p>
+        </div>
+        <span class="workspace-heading-icon workspace-heading-gold"><i class="bi bi-person-vcard"></i></span>
+    </header>
 
     <div class="row g-4">
         <!-- Colonne de gauche : photo, CV, compétences -->
@@ -80,6 +87,59 @@
                                             th:value="${n}" th:text="${n}" th:selected="${n == profil.niveauEtudes}"></option>
                                 </select>
                             </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Établissement</label>
+                                <input name="etablissement" class="form-control" th:value="${profil.etablissement}"
+                                       placeholder="Ex : ENSAJ">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Spécialité / domaine</label>
+                                <input name="specialite" class="form-control" th:value="${profil.specialite}"
+                                       placeholder="Ex : Informatique, Finance">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ville</label>
+                                <input name="ville" class="form-control" th:value="${profil.ville}" placeholder="Ex : Casablanca">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Disponibilité</label>
+                                <input name="disponibilite" class="form-control" th:value="${profil.disponibilite}"
+                                       placeholder="Ex : Dès juillet 2026">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Type de stage recherché</label>
+                            <select name="typeStageRecherche" class="form-select">
+                                <option value="">Choisir un type</option>
+                                <option value="OBSERVATION" th:selected="${profil.typeStageRecherche == 'OBSERVATION'}">Stage d'observation</option>
+                                <option value="TECHNIQUE" th:selected="${profil.typeStageRecherche == 'TECHNIQUE'}">Stage technique</option>
+                                <option value="PFE" th:selected="${profil.typeStageRecherche == 'PFE'}">Projet de fin d'études (PFE)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="descriptionProfil">À propos de votre profil</label>
+                            <textarea id="descriptionProfil" name="description" class="form-control" rows="4" maxlength="1200"
+                                      placeholder="Présentez vos objectifs, vos compétences et le stage recherché."
+                                      th:text="${profil.description}"></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input id="mobilite" name="mobilite" value="true" type="checkbox" class="form-check-input"
+                                   th:checked="${profil.mobilite}">
+                            <label class="form-check-label" for="mobilite">Je suis mobile dans d'autres villes</label>
+                        </div>
+                        <div class="profile-visibility-control mb-3">
+                            <div class="form-check">
+                                <input id="visibleAuxEntreprises" name="visibleAuxEntreprises" value="true" type="checkbox"
+                                       class="form-check-input" th:checked="${profil.visibleAuxEntreprises}">
+                                <label class="form-check-label fw-semibold" for="visibleAuxEntreprises">
+                                    Rendre mon profil visible aux entreprises vérifiées
+                                </label>
+                            </div>
+                            <p class="form-text mb-0 mt-2">Seuls les comptes entreprise validés pourront voir votre profil. Votre email et votre CV ne seront pas affichés.</p>
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">

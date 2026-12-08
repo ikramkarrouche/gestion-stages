@@ -22,7 +22,8 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
                 // Pages accessibles sans connexion
-                .requestMatchers("/", "/login", "/register", "/css/**", "/js/**", "/images/**", "/error").permitAll()
+                .requestMatchers("/", "/login", "/register/**", "/entreprises", "/tarifs",
+                        "/css/**", "/js/**", "/images/**", "/uploads/logos/**", "/error").permitAll()
                 // Chaque espace est réservé à un rôle
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/entreprise/**").hasRole("ENTREPRISE")

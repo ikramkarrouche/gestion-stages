@@ -3,6 +3,7 @@ package ma.ensaj.stages.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import ma.ensaj.stages.dto.OffreForm;
+import ma.ensaj.stages.entity.ModeTravail;
 import ma.ensaj.stages.entity.TypeStage;
 import ma.ensaj.stages.repository.CategorieRepository;
 import ma.ensaj.stages.service.OffreService;
@@ -98,6 +99,7 @@ public class OffreController {
     private void preparerFormulaire(Model model, Long offreId) {
         model.addAttribute("categories", categorieRepository.findAllByOrderByNomAsc());
         model.addAttribute("types", TypeStage.values());
+        model.addAttribute("modesTravail", ModeTravail.values());
         model.addAttribute("offreId", offreId);   // null = création, sinon modification
     }
 }

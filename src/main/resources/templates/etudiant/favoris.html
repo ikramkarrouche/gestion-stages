@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mes offres favorites')}"></head>
+<body class="bg-light workspace-page student-page student-offers">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <header class="workspace-page-heading offers-page-heading">
+        <div>
+            <span class="workspace-eyebrow">Votre sélection personnelle</span>
+            <h1 class="h2">Mes offres favorites</h1>
+            <p>Retrouvez ici les opportunités que vous souhaitez garder à portée de main.</p>
+        </div>
+        <span class="workspace-heading-icon"><i class="bi bi-heart"></i></span>
+    </header>
+
+    <section class="favorite-offers-list" aria-label="Offres favorites">
+        <div th:each="offre : ${offres}">
+            <div th:replace="~{fragments/offres :: internshipCard(${offre})}"></div>
+        </div>
+    </section>
+
+    <div th:if="${#lists.isEmpty(offres)}" class="offer-empty-state">
+        <span><i class="bi bi-heart"></i></span>
+        <h2>Pas encore d'offre favorite</h2>
+        <p>Enregistrez une offre pour la retrouver ici et y revenir plus tard.</p>
+        <a th:href="@{/etudiant/offres}" class="btn btn-primary">Découvrir les offres</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

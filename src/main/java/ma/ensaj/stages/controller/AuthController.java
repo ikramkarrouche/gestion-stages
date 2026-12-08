@@ -27,8 +27,24 @@ public class AuthController {
     }
 
     @GetMapping("/register")
-    public String registerForm(Model model) {
-        model.addAttribute("form", new InscriptionForm());
+    public String choisirProfil() {
+        return "auth/register-choice";
+    }
+
+    @GetMapping("/register/stagiaire")
+    public String registerStagiaire(Model model) {
+        return registerForm(Role.ETUDIANT, model);
+    }
+
+    @GetMapping("/register/entreprise")
+    public String registerEntreprise(Model model) {
+        return registerForm(Role.ENTREPRISE, model);
+    }
+
+    private String registerForm(Role role, Model model) {
+        InscriptionForm form = new InscriptionForm();
+        form.setRole(role);
+        model.addAttribute("form", form);
         return "auth/register";
     }
 

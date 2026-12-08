@@ -1,71 +1,91 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Offres de stage')}"></head>
-<body class="bg-light">
+<body class="bg-light workspace-page student-page student-offers">
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container">
     <div th:replace="~{fragments/layout :: alertes}"></div>
-    <h1 class="h3 mb-4">Offres de stage</h1>
-
-    <!-- Formulaire de recherche (méthode GET : les critères apparaissent dans l'adresse) -->
-    <form th:action="@{/etudiant/offres}" method="get" class="card card-body shadow-sm mb-4">
-        <div class="row g-2">
-            <div class="col-md-4">
-                <input name="motCle" class="form-control" placeholder="Mot-clé (titre, compétence...)" th:value="${motCle}">
-            </div>
-            <div class="col-md-2">
-                <select name="categorieId" class="form-select">
-                    <option value="">Tous les domaines</option>
-                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.nom}"
-                            th:selected="${c.id == categorieId}"></option>
-                </select>
-            </div>
-            <div class="col-md-2">
-                <input name="localisation" class="form-control" placeholder="Ville" th:value="${localisation}">
-            </div>
-            <div class="col-md-2">
-                <select name="dureeMax" class="form-select">
-                    <option value="">Toute durée</option>
-                    <option th:each="d : ${ {2, 3, 4, 6} }" th:value="${d}" th:text="|${d} mois max|"
-                            th:selected="${d == dureeMax}"></option>
-                </select>
-            </div>
-            <div class="col-md-2">
-                <input name="nomEntreprise" class="form-control" placeholder="Entreprise" th:value="${nomEntreprise}">
-            </div>
+    <header class="workspace-page-heading offers-page-heading">
+        <div>
+            <span class="workspace-eyebrow">Votre prochain chapitre commence ici</span>
+            <h1 class="h2">Offres de stage au Maroc</h1>
+            <p>Des opportunités vérifiées, sélectionnées pour vous aider à passer de la formation à l'expérience.</p>
         </div>
-        <div class="mt-2 d-flex gap-2">
-            <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Rechercher</button>
-            <a th:href="@{/etudiant/offres}" class="btn btn-outline-secondary">Réinitialiser</a>
-        </div>
-    </form>
+        <span class="workspace-heading-icon"><i class="bi bi-search"></i></span>
+    </header>
 
-    <p class="text-muted" th:text="|${#lists.size(offres)} offre(s) trouvée(s)|">0 offre</p>
+    <div class="offer-directory-layout">
+        <div th:replace="~{fragments/offres :: filterSidebar}"></div>
 
-    <div class="row g-3">
-        <div class="col-md-6" th:each="o : ${offres}">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body d-flex flex-column">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h2 class="h5 mb-0" th:text="${o.titre}">Titre</h2>
-                        <span class="badge bg-primary" th:text="${o.type}">PFE</span>
-                    </div>
-                    <p class="text-muted mb-2">
-                        <i class="bi bi-building"></i> <span th:text="${o.entreprise.nomEntreprise}">Entreprise</span>
-                        · <i class="bi bi-geo-alt"></i> <span th:text="${o.localisation}">Ville</span>
+        <section class="offer-results" aria-label="Résultats de recherche">
+            <div th:replace="~{fragments/offres :: searchBar}"></div>
+            <div class="offer-results-heading">
+                <div>
+                    <h2 class="h4">Les offres disponibles</h2>
+                    <p th:text="|${#lists.size(offres)} opportunité(s) correspondent à votre recherche|">
+                        Opportunités disponibles
                     </p>
-                    <p class="small mb-2">
-                        <span th:text="|${o.dureeMois} mois|">4 mois</span>
-                        <span th:if="${o.categorie}" th:text="| · ${o.categorie.nom}|"></span>
-                    </p>
-                    <p class="small text-truncate" th:text="${o.description}">Description</p>
-                    <a th:href="@{/etudiant/offres/{id}(id=${o.id})}" class="btn btn-sm btn-outline-primary mt-auto align-self-start">Voir l'offre</a>
+                </div>
+                <span class="offer-results-count" th:text="${#lists.size(offres)}">0</span>
+            </div>
+
+            <div class="offer-results-list">
+                <div th:each="offre : ${offres}">
+                    <div th:replace="~{fragments/offres :: internshipCard(${offre})}"></div>
                 </div>
             </div>
-        </div>
+            <div th:if="${#lists.isEmpty(offres)}" class="offer-empty-state">
+                <span><i class="bi bi-search"></i></span>
+                <h3>Aucune offre pour le moment</h3>
+                <p>Essayez d'élargir vos filtres ou revenez bientôt pour découvrir de nouvelles opportunités.</p>
+                <a th:href="@{/etudiant/offres}" class="btn btn-outline-primary">Effacer les filtres</a>
+            </div>
+        </section>
+
+        <aside class="offer-right-sidebar">
+            <section class="recruiting-companies-card">
+                <div class="offer-sidebar-heading">
+                    <h2><i class="bi bi-buildings"></i> Ils recrutent</h2>
+                    <a th:href="@{/entreprises}" aria-label="Voir toutes les entreprises"><i class="bi bi-arrow-right"></i></a>
+                </div>
+                <a th:each="entreprise : ${entreprisesEnRecrutement}" th:href="@{/entreprises}"
+                   class="recruiting-company">
+                    <span class="recruiting-company-logo">
+                        <img th:if="${entreprise.logo != null and !#strings.isEmpty(entreprise.logo)}"
+                             th:src="@{${entreprise.logo}}" th:alt="|Logo ${entreprise.nomEntreprise}|">
+                        <i th:unless="${entreprise.logo != null and !#strings.isEmpty(entreprise.logo)}"
+                           class="bi bi-building"></i>
+                    </span>
+                    <span class="recruiting-company-info">
+                        <strong th:text="${entreprise.nomEntreprise}">Entreprise</strong>
+                        <small th:text="|${entreprise.offresActives} offre(s) active(s)|">Offres actives</small>
+                    </span>
+                    <i class="bi bi-chevron-right recruiting-company-arrow"></i>
+                </a>
+                <p th:if="${#lists.isEmpty(entreprisesEnRecrutement)}" class="small text-muted mb-0">
+                    Les entreprises qui recrutent apparaîtront ici.
+                </p>
+            </section>
+
+            <section class="offer-profile-promo">
+                <span class="offer-promo-icon"><i class="bi bi-file-earmark-person"></i></span>
+                <h2>Un profil prêt, plus de chances</h2>
+                <p>Complétez votre profil et ajoutez votre CV pour postuler plus facilement aux offres qui vous intéressent.</p>
+                <a th:href="@{/etudiant/profil}" class="btn btn-primary w-100">Compléter mon profil</a>
+                <small>Votre CV n'est partagé qu'avec les entreprises lors de votre candidature.</small>
+            </section>
+
+            <section class="offer-alert-promo">
+                <i class="bi bi-bell"></i>
+                <div>
+                    <strong>Des offres adaptées à votre profil</strong>
+                    <p>Complétez vos informations pour mieux faire ressortir les opportunités qui vous correspondent.</p>
+                    <a th:href="@{/etudiant/profil}">Gérer mon profil <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </section>
+        </aside>
     </div>
-    <p th:if="${#lists.isEmpty(offres)}" class="text-center text-muted py-5">Aucune offre ne correspond à votre recherche.</p>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

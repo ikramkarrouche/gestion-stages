@@ -27,6 +27,17 @@ public class ProfilEtudiant {
     private String cv;             // chemin du fichier PDF
     private String formation;      // ex : Cycle ingénieur ISIC
     private String niveauEtudes;   // ex : Bac+4
+    private String etablissement;
+    private String specialite;
+
+    @Column(length = 1200)
+    private String description;
+
+    private String ville;
+    private boolean mobilite;
+    private String disponibilite;
+    private String typeStageRecherche;
+    private boolean visibleAuxEntreprises;
 
     @ManyToMany
     @JoinTable(name = "etudiant_competences",

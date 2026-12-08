@@ -87,6 +87,8 @@ public class OffreService {
         form.setLocalisation(offre.getLocalisation());
         form.setRemuneration(offre.getRemuneration());
         form.setType(offre.getType());
+        form.setModeTravail(offre.getModeTravail() != null ? offre.getModeTravail() : ma.ensaj.stages.entity.ModeTravail.SUR_SITE);
+        form.setNiveauEtudes(offre.getNiveauEtudes());
         form.setCategorieId(offre.getCategorie() != null ? offre.getCategorie().getId() : null);
         return form;
     }
@@ -100,6 +102,8 @@ public class OffreService {
         offre.setLocalisation(form.getLocalisation().trim());
         offre.setRemuneration(form.getRemuneration());
         offre.setType(form.getType());
+        offre.setModeTravail(form.getModeTravail());
+        offre.setNiveauEtudes(form.getNiveauEtudes());
         offre.setCategorie(form.getCategorieId() == null ? null
                 : categorieRepository.findById(form.getCategorieId()).orElse(null));
     }

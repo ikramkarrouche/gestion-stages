@@ -23,6 +23,7 @@ public class CandidatureService {
     private final OffreStageRepository offreStageRepository;
     private final ProfilEtudiantRepository profilEtudiantRepository;
     private final FileStorageService fileStorageService;
+    private final NotificationUtilisateurService notificationService;
 
     @Transactional
     public Candidature postuler(String emailEtudiant, Long offreId, String lettreMotivation, MultipartFile cv) {
@@ -57,7 +58,11 @@ public class CandidatureService {
         candidature.setLettreMotivation(lettreMotivation.trim());
         candidature.setDateCandidature(LocalDateTime.now());
         candidature.setStatut(StatutCandidature.ENVOYEE);
-        return candidatureRepository.save(candidature);
+        Candidature candidatureEnregistree = candidatureRepository.save(candidature);
+        notificationService.creer(offre.getEntreprise().getUtilisateur(),
+                "Nouvelle candidature reçue pour « " + offre.getTitre() + " ».",
+                "/entreprise/offres/" + offre.getId() + "/candidatures");
+        return candidatureEnregistree;
     }
 
     public List<Candidature> candidaturesDe(String emailEtudiant) {
