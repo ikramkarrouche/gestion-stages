@@ -18,6 +18,7 @@ public class StageService {
     private final StageRepository stageRepository;
     private final ActiviteStageRepository activiteStageRepository;
     private final UtilisateurRepository utilisateurRepository;
+    private final NotificationUtilisateurService notificationService;
 
     // ================= Création (appelée par la personne 2) =================
 
@@ -32,7 +33,14 @@ public class StageService {
                 stage.setDateFin(offre.getDateDebut().plusMonths(offre.getDureeMois()));
             }
             stage.setStatut(StatutStage.EN_COURS);
-            return stageRepository.save(stage);
+            Stage stageEnregistre = stageRepository.save(stage);
+            String nomEtudiant = candidature.getEtudiant().getUtilisateur().getPrenom()
+                    + " " + candidature.getEtudiant().getUtilisateur().getNom();
+            notificationService.creerPourRole(Role.RESPONSABLE,
+                    "Un nouveau stage de " + nomEtudiant + " (« " + offre.getTitre()
+                            + " ») attend une prise en charge.",
+                    "/responsable/stages/" + stageEnregistre.getId());
+            return stageEnregistre;
         });
     }
 
@@ -80,6 +88,14 @@ public class StageService {
         }
         stage.setStatut(StatutStage.VALIDE);
         stageRepository.save(stage);
+        notificationService.creer(stage.getCandidature().getEtudiant().getUtilisateur(),
+                "Votre stage pour « " + stage.getCandidature().getOffre().getTitre() + " » a été validé.",
+                "/etudiant/stage");
+        notificationService.creer(stage.getCandidature().getOffre().getEntreprise().getUtilisateur(),
+                "Le stage de " + stage.getCandidature().getEtudiant().getUtilisateur().getPrenom()
+                        + " " + stage.getCandidature().getEtudiant().getUtilisateur().getNom()
+                        + " a été validé par le responsable pédagogique.",
+                "/entreprise/stages");
     }
 
     // ================= Entreprise (étape 5) =================

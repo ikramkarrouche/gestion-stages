@@ -21,6 +21,7 @@ public class UtilisateurService {
     private final ProfilEtudiantRepository profilEtudiantRepository;
     private final EntrepriseRepository entrepriseRepository;
     private final PasswordEncoder passwordEncoder;
+    private final NotificationUtilisateurService notificationService;
 
     @Transactional
     public Utilisateur inscrire(InscriptionForm form) {
@@ -45,6 +46,13 @@ public class UtilisateurService {
         u = utilisateurRepository.save(u);
 
         assurerProfil(u, nomEntreprise);
+        if (role == Role.ENTREPRISE) {
+            String nomEntrepriseAffiche = nomEntreprise != null && !nomEntreprise.isBlank()
+                    ? nomEntreprise : nom;
+            notificationService.creerPourRole(Role.ADMIN,
+                    "Une nouvelle entreprise (« " + nomEntrepriseAffiche + " ») attend votre validation.",
+                    "/admin/entreprises");
+        }
         return u;
     }
 

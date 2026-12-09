@@ -2,6 +2,7 @@ package ma.ensaj.stages.service;
 
 import lombok.RequiredArgsConstructor;
 import ma.ensaj.stages.entity.ActiviteStage;
+import ma.ensaj.stages.entity.Role;
 import ma.ensaj.stages.entity.Stage;
 import ma.ensaj.stages.entity.StatutStage;
 import ma.ensaj.stages.repository.ActiviteStageRepository;
@@ -21,6 +22,7 @@ public class SuiviStageService {
     private final StageRepository stageRepository;
     private final ActiviteStageRepository activiteStageRepository;
     private final FileStorageService fileStorageService;
+    private final NotificationUtilisateurService notificationService;
 
     public Optional<Stage> stageDe(String emailEtudiant) {
         return stageRepository.findFirstByCandidature_Etudiant_Utilisateur_EmailOrderByIdDesc(emailEtudiant);
@@ -56,6 +58,17 @@ public class SuiviStageService {
         stage.setRapport(chemin);
         stage.setStatut(StatutStage.TERMINE);   // le responsable peut maintenant valider
         stageRepository.save(stage);
+        String message = "Le rapport de stage de "
+                + stage.getCandidature().getEtudiant().getUtilisateur().getPrenom() + " "
+                + stage.getCandidature().getEtudiant().getUtilisateur().getNom()
+                + " est prêt à être validé.";
+        if (stage.getEncadrantPedagogique() != null) {
+            notificationService.creer(stage.getEncadrantPedagogique(), message,
+                    "/responsable/stages/" + stage.getId());
+        } else {
+            notificationService.creerPourRole(Role.RESPONSABLE, message,
+                    "/responsable/stages/" + stage.getId());
+        }
     }
 
     // Le stage de l'étudiant, s'il existe et n'est pas encore validé
