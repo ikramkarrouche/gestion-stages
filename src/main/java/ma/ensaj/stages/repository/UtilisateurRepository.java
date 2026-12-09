@@ -17,5 +17,7 @@ public interface UtilisateurRepository extends JpaRepository<Utilisateur, Long> 
 
     List<Utilisateur> findByRole(Role role);
 
+    List<Utilisateur> findByRoleAndActifTrue(Role role);
+
     List<Utilisateur> findAllByOrderByDateInscriptionDesc();
 }

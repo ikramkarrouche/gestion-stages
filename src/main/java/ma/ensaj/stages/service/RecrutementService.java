@@ -17,6 +17,7 @@ public class RecrutementService {
     private final CandidatureRepository candidatureRepository;
     private final OffreService offreService;     // étape 2 : vérifie que l'offre est à l'entreprise
     private final StageService stageService;     // personne 4 : crée le stage
+    private final NotificationUtilisateurService notificationService;
 
     public List<Candidature> candidaturesDeLOffre(String emailEntreprise, Long offreId) {
         OffreStage offre = offreService.offreDe(emailEntreprise, offreId);
@@ -36,9 +37,16 @@ public class RecrutementService {
             throw new IllegalArgumentException("Cette candidature est déjà acceptée : le stage a été créé, son statut ne peut plus changer");
         }
 
+        StatutCandidature ancienStatut = candidature.getStatut();
         candidature.setStatut(nouveauStatut);
         candidatureRepository.save(candidature);
 
+        if (ancienStatut != nouveauStatut) {
+            notificationService.creer(candidature.getEtudiant().getUtilisateur(),
+                    "Le statut de votre candidature pour « " + candidature.getOffre().getTitre()
+                            + " » est maintenant : " + AdminService.libelle(nouveauStatut) + ".",
+                    "/etudiant/candidatures");
+        }
         if (nouveauStatut == StatutCandidature.ACCEPTEE) {
             stageService.creerStage(candidature);
         }

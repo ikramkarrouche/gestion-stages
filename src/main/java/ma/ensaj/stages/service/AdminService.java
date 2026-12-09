@@ -21,6 +21,7 @@ public class AdminService {
     private final CandidatureRepository candidatureRepository;
     private final StageRepository stageRepository;
     private final UtilisateurService utilisateurService;
+    private final NotificationUtilisateurService notificationService;
 
     // ================= Statistiques =================
 
@@ -105,8 +106,16 @@ public class AdminService {
     public void changerValidation(Long id, boolean validee) {
         Entreprise e = entrepriseRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Entreprise introuvable"));
+        boolean changement = e.isValidee() != validee;
         e.setValidee(validee);
         entrepriseRepository.save(e);
+        if (changement) {
+            notificationService.creer(e.getUtilisateur(),
+                    validee
+                            ? "Votre entreprise a été validée. Vous pouvez maintenant publier des offres."
+                            : "La validation de votre entreprise a été retirée. Contactez l'administrateur pour plus d'informations.",
+                    "/entreprise");
+        }
     }
 
     // ================= Catégories =================

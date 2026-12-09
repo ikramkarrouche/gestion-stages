@@ -2,8 +2,10 @@ package ma.ensaj.stages.service;
 
 import lombok.RequiredArgsConstructor;
 import ma.ensaj.stages.entity.NotificationUtilisateur;
+import ma.ensaj.stages.entity.Role;
 import ma.ensaj.stages.entity.Utilisateur;
 import ma.ensaj.stages.repository.NotificationUtilisateurRepository;
+import ma.ensaj.stages.repository.UtilisateurRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +16,7 @@ import java.util.List;
 public class NotificationUtilisateurService {
 
     private final NotificationUtilisateurRepository notificationRepository;
+    private final UtilisateurRepository utilisateurRepository;
 
     @Transactional
     public void creer(Utilisateur destinataire, String message, String lien) {
@@ -22,6 +25,12 @@ public class NotificationUtilisateurService {
         notification.setMessage(message);
         notification.setLien(lien);
         notificationRepository.save(notification);
+    }
+
+    @Transactional
+    public void creerPourRole(Role role, String message, String lien) {
+        utilisateurRepository.findByRoleAndActifTrue(role)
+                .forEach(destinataire -> creer(destinataire, message, lien));
     }
 
     @Transactional(readOnly = true)
