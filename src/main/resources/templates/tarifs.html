@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tarifs')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container pricing-page">
+    <section class="pricing-card">
+        <span class="pricing-icon"><i class="bi bi-receipt"></i></span>
+        <span class="workspace-eyebrow">Offres StageHub</span>
+        <h1>Une tarification claire, bientôt disponible</h1>
+        <p>
+            Les forfaits et leurs conditions sont en cours de préparation. Aucun tarif n'est publié
+            ni souscription payante proposée pour le moment.
+        </p>
+        <div class="pricing-actions">
+            <a th:href="@{/register/entreprise}" class="btn btn-primary">Présenter mon entreprise</a>
+            <a th:href="@{/entreprises}" class="btn btn-outline-primary">Découvrir les entreprises</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

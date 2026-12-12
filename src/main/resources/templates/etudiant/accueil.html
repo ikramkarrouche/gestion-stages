@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Espace étudiant')}"></head>
+<body class="bg-light workspace-page student-page student-dashboard">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <header class="workspace-welcome">
+        <span class="workspace-eyebrow">Votre espace étudiant</span>
+        <h1 class="h2">Bienvenue, <span th:text="${utilisateurConnecte.prenom}">Étudiant</span></h1>
+        <p>Retrouvez les outils essentiels pour avancer vers votre prochain stage.</p>
+    </header>
+
+    <div class="row g-4">
+        <div class="col-sm-6 col-xl-3">
+            <article class="card workspace-action h-100">
+                <div class="card-body">
+                    <span class="workspace-action-icon"><i class="bi bi-search"></i></span>
+                    <h2 class="h5">Trouver une offre</h2>
+                    <p>Explorez les stages disponibles selon votre projet.</p>
+                    <a th:href="@{/etudiant/offres}" class="btn btn-outline-primary mt-auto">Explorer les offres <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </article>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <article class="card workspace-action h-100">
+                <div class="card-body">
+                    <span class="workspace-action-icon workspace-action-green"><i class="bi bi-send-check"></i></span>
+                    <h2 class="h5">Mes candidatures</h2>
+                    <p>Consultez les réponses et le statut de vos démarches.</p>
+                    <a th:href="@{/etudiant/candidatures}" class="btn btn-outline-primary mt-auto">Voir mes candidatures <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </article>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <article class="card workspace-action h-100">
+                <div class="card-body">
+                    <span class="workspace-action-icon workspace-action-gold"><i class="bi bi-person-vcard"></i></span>
+                    <h2 class="h5">Mon profil</h2>
+                    <p>Mettez à jour vos informations, compétences et CV.</p>
+                    <a th:href="@{/etudiant/profil}" class="btn btn-outline-primary mt-auto">Compléter mon profil <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </article>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <article class="card workspace-action h-100">
+                <div class="card-body">
+                    <span class="workspace-action-icon workspace-action-amber"><i class="bi bi-mortarboard"></i></span>
+                    <h2 class="h5">Mon stage</h2>
+                    <p>Suivez les activités et le rapport de votre stage.</p>
+                    <a th:href="@{/etudiant/stage}" class="btn btn-outline-primary mt-auto">Suivre mon stage <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Offres')}"></head>
+<body class="bg-light workspace-page admin-page admin-offers">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <h1 class="h3 mb-4">Supervision des offres</h1>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Titre</th><th>Entreprise</th><th>Catégorie</th><th>Type</th><th>Publiée le</th><th>Visibilité</th><th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="o : ${offres}">
+                    <td class="fw-semibold" th:text="${o.titre}">Titre</td>
+                    <td th:text="${o.entreprise.nomEntreprise}">Entreprise</td>
+                    <td th:text="${o.categorie != null ? o.categorie.nom : '—'}">Catégorie</td>
+                    <td th:text="${o.type != null ? o.type : '—'}">Type</td>
+                    <td th:text="${#temporals.format(o.datePublication, 'dd/MM/yyyy')}">date</td>
+                    <td>
+                        <span th:if="${o.active}" class="badge bg-success">Visible</span>
+                        <span th:unless="${o.active}" class="badge bg-secondary">Masquée</span>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <form th:action="@{/admin/offres/{id}/visibilite(id=${o.id})}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary"
+                                    th:text="${o.active} ? 'Masquer' : 'Afficher'">Masquer</button>
+                        </form>
+                        <form th:action="@{/admin/offres/{id}/supprimer(id=${o.id})}" method="post" class="d-inline"
+                              onsubmit="return confirm('Supprimer définitivement cette offre ?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(offres)}">
+                    <td colspan="7" class="text-center text-muted py-4">Aucune offre publiée pour l'instant</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

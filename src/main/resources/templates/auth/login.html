@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Connexion')}"></head>
+<body class="bg-light auth-page">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container auth-main auth-login">
+    <section class="auth-login-card">
+        <aside class="auth-login-visual">
+            <a class="auth-login-brand" th:href="@{/}">
+                <img th:src="@{/images/stagehub-logo.svg}" alt="" width="42" height="42">
+                <span>StageHub</span>
+            </a>
+            <div class="auth-login-pitch">
+                <span class="auth-login-kicker"><i class="bi bi-stars"></i> Votre carrière commence ici</span>
+                <h2>Le bon stage peut tout changer.</h2>
+                <p>Découvrez des opportunités, candidatez simplement et suivez votre parcours au même endroit.</p>
+                <ul>
+                    <li><i class="bi bi-check-circle-fill"></i> Des offres adaptées à vos ambitions</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Un suivi clair de vos candidatures</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Un espace dédié à votre parcours</li>
+                </ul>
+            </div>
+            <div class="auth-login-note">
+                <i class="bi bi-shield-check"></i>
+                <span>Connectez-vous à votre espace StageHub sécurisé.</span>
+            </div>
+        </aside>
+
+        <div class="auth-login-content">
+            <div class="auth-login-mobile-brand">
+                <img th:src="@{/images/stagehub-logo.svg}" alt="" width="40" height="40">
+                <span>StageHub</span>
+            </div>
+            <div class="auth-login-heading">
+                <span>Espace personnel</span>
+                <h1>Heureux de vous revoir</h1>
+                <p>Connectez-vous pour continuer votre parcours.</p>
+            </div>
+            <div th:replace="~{fragments/layout :: alertes}"></div>
+            <div th:if="${param.error}" class="alert alert-danger">
+                Email ou mot de passe incorrect, ou compte désactivé.
+            </div>
+            <div th:if="${param.logout}" class="alert alert-info">Vous êtes déconnecté(e).</div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="mb-3 auth-login-field">
+                    <label class="form-label" for="email">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input type="email" id="email" name="email" class="form-control" autocomplete="username"
+                               placeholder="nom@exemple.com" required>
+                    </div>
+                </div>
+                <div class="mb-4 auth-login-field">
+                    <label class="form-label" for="motDePasse">Mot de passe</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" id="motDePasse" name="motDePasse" class="form-control"
+                               autocomplete="current-password" placeholder="Votre mot de passe" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100 auth-login-submit">
+                    Se connecter <i class="bi bi-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="auth-login-signup">
+                <span>Vous n'avez pas encore de compte ?</span>
+                <a th:href="@{/register}">Créer un compte</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

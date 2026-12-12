@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Choisir un profil')}"></head>
+<body class="bg-light auth-page">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container role-choice-main">
+    <header class="role-choice-heading text-center">
+        <span class="workspace-eyebrow">Bienvenue sur StageHub</span>
+        <h1>Comment souhaitez-vous utiliser la plateforme&nbsp;?</h1>
+        <p>Choisissez votre espace pour découvrir les outils adaptés à votre projet.</p>
+    </header>
+
+    <div class="row g-4 role-choice-grid">
+        <div class="col-lg-6">
+            <article class="role-choice-card role-choice-student h-100">
+                <div class="role-choice-art" aria-hidden="true">
+                    <span class="role-art-orbit role-art-orbit-one"></span>
+                    <span class="role-art-orbit role-art-orbit-two"></span>
+                    <span class="role-art-icon"><i class="bi bi-mortarboard"></i></span>
+                    <span class="role-art-badge"><i class="bi bi-briefcase"></i> Votre prochain stage</span>
+                </div>
+                <div class="role-choice-content">
+                    <span class="role-choice-kicker">Pour les étudiants et jeunes diplômés</span>
+                    <h2>Je cherche un stage</h2>
+                    <p>Découvrez des offres, présentez votre profil et suivez vos candidatures dans un seul espace.</p>
+                    <a th:href="@{/register/stagiaire}" class="btn btn-primary role-choice-cta">
+                        Continuer comme stagiaire <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-lg-6">
+            <article class="role-choice-card role-choice-company h-100">
+                <div class="role-choice-art" aria-hidden="true">
+                    <span class="role-art-orbit role-art-orbit-one"></span>
+                    <span class="role-art-orbit role-art-orbit-two"></span>
+                    <span class="role-art-icon"><i class="bi bi-buildings"></i></span>
+                    <span class="role-art-badge"><i class="bi bi-person-plus"></i> Recrutez vos talents</span>
+                </div>
+                <div class="role-choice-content">
+                    <span class="role-choice-kicker">Pour les entreprises et recruteurs</span>
+                    <h2>Je recrute des stagiaires</h2>
+                    <p>Publiez vos offres, trouvez des profils motivés et gérez les candidatures simplement.</p>
+                    <a th:href="@{/register/entreprise}" class="btn btn-primary role-choice-cta role-choice-cta-orange">
+                        Continuer comme entreprise <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <p class="role-choice-login">Déjà inscrit(e)&nbsp;? <a th:href="@{/login}">Se connecter</a></p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

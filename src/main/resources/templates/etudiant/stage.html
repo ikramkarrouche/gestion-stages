@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mon stage')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container" style="max-width: 960px;">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <h1 class="h3 mb-4">Mon stage</h1>
+
+    <!-- Pas encore de stage -->
+    <div th:if="${stage == null}" class="alert alert-info">
+        Vous n'avez pas encore de stage. Il apparaîtra ici dès qu'une entreprise acceptera votre candidature.
+        <a th:href="@{/etudiant/candidatures}">Voir mes candidatures</a>
+    </div>
+
+    <div th:if="${stage != null}" class="row g-4">
+        <div class="col-md-7">
+            <!-- Informations -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h2 class="h5" th:text="${stage.candidature.offre.titre}">Offre</h2>
+                        <span class="badge"
+                              th:classappend="${stage.statut.name() == 'VALIDE'} ? 'bg-success' : (${stage.statut.name() == 'TERMINE'} ? 'bg-info text-dark' : 'bg-primary')"
+                              th:text="${stage.statut.name() == 'VALIDE'} ? 'Validé' : (${stage.statut.name() == 'TERMINE'} ? 'Terminé' : 'En cours')">Statut</span>
+                    </div>
+                    <ul class="list-unstyled mb-0">
+                        <li><strong>Entreprise :</strong> <span th:text="${stage.candidature.offre.entreprise.nomEntreprise}"></span></li>
+                        <li><strong>Période :</strong>
+                            <span th:text="${stage.dateDebut != null ? #temporals.format(stage.dateDebut, 'dd/MM/yyyy') : '?'}"></span> →
+                            <span th:text="${stage.dateFin != null ? #temporals.format(stage.dateFin, 'dd/MM/yyyy') : '?'}"></span></li>
+                        <li><strong>Encadrant entreprise :</strong> <span th:text="${stage.encadrantEntreprise ?: 'Non renseigné'}"></span></li>
+                        <li><strong>Encadrant pédagogique :</strong>
+                            <span th:text="${stage.encadrantPedagogique != null ? stage.encadrantPedagogique.prenom + ' ' + stage.encadrantPedagogique.nom : 'Pas encore attribué'}"></span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Journal des activités -->
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Journal des activités</h2>
+                    <form th:if="${stage.statut.name() != 'VALIDE'}" th:action="@{/etudiant/stage/activites}" method="post" class="mb-4">
+                        <div class="row g-2">
+                            <div class="col-md-4">
+                                <input type="date" name="date" class="form-control" th:value="${aujourdhui}">
+                            </div>
+                            <div class="col-md-8">
+                                <textarea name="description" class="form-control" rows="2" maxlength="2000"
+                                          placeholder="Ce que j'ai fait aujourd'hui..." required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm mt-2"><i class="bi bi-plus-lg"></i> Ajouter</button>
+                    </form>
+                    <div th:each="a : ${activites}" class="border-start border-3 border-primary ps-3 mb-3">
+                        <div class="small text-muted" th:text="${a.date != null ? #temporals.format(a.date, 'dd/MM/yyyy') : ''}">date</div>
+                        <div style="white-space: pre-line;" th:text="${a.description}">Description</div>
+                    </div>
+                    <p th:if="${#lists.isEmpty(activites)}" class="text-muted mb-0">Aucune activité pour l'instant.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rapport -->
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Rapport de stage</h2>
+                    <p th:if="${stage.rapport}">
+                        <a th:href="@{${stage.rapport}}" target="_blank"><i class="bi bi-file-earmark-pdf"></i> Voir mon rapport</a>
+                    </p>
+                    <form th:if="${stage.statut.name() != 'VALIDE'}" th:action="@{/etudiant/stage/rapport}"
+                          method="post" enctype="multipart/form-data">
+                        <input type="file" name="rapport" class="form-control mb-2" accept="application/pdf" required>
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="bi bi-upload"></i> <span th:text="${stage.rapport != null} ? 'Remplacer le rapport' : 'Déposer le rapport'">Déposer</span>
+                        </button>
+                    </form>
+                    <p th:if="${stage.statut.name() == 'VALIDE'}" class="text-success mb-0">
+                        <i class="bi bi-patch-check"></i> Votre stage a été validé par votre encadrant pédagogique.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

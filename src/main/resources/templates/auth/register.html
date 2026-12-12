@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${form.role.name() == 'ENTREPRISE' ? 'Inscription entreprise' : 'Inscription stagiaire'})}"></head>
+<body class="bg-light auth-page">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container auth-main auth-register">
+    <section class="auth-register-card">
+        <aside class="auth-register-visual">
+            <a class="auth-register-brand" th:href="@{/}">
+                <img th:src="@{/images/stagehub-logo.svg}" alt="" width="42" height="42">
+                <span>StageHub</span>
+            </a>
+            <div class="auth-register-pitch">
+                <span class="auth-register-kicker"><i class="bi bi-stars"></i> Rejoignez la communauté</span>
+                <h2>Construisez votre avenir.</h2>
+                <p>Étudiant ou entreprise, trouvez ici les bonnes personnes et les bonnes opportunités.</p>
+                <ul>
+                    <li><i class="bi bi-check-circle-fill"></i> Un espace adapté à votre profil</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Des démarches simples et centralisées</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Votre parcours de stage au même endroit</li>
+                </ul>
+            </div>
+            <div class="auth-register-note">
+                <i class="bi bi-shield-check"></i>
+                <span>Créez votre compte StageHub en quelques étapes.</span>
+            </div>
+        </aside>
+
+        <div class="auth-register-content">
+            <header class="auth-register-header">
+                <span class="auth-form-role" th:text="${form.role.name() == 'ENTREPRISE' ? 'Espace entreprise' : 'Espace stagiaire'}">Espace stagiaire</span>
+                <h1 th:text="${form.role.name() == 'ENTREPRISE' ? 'Recrutez vos futurs talents' : 'Préparez votre prochain stage'}">Créez votre espace</h1>
+                <p th:text="${form.role.name() == 'ENTREPRISE' ? 'Créez votre compte pour publier des offres et suivre les candidatures.' : 'Créez votre compte pour découvrir des offres et suivre vos candidatures.'}">Un compte pensé pour préparer votre prochaine expérience professionnelle.</p>
+            </header>
+
+            <div class="auth-register-body">
+                <div th:replace="~{fragments/layout :: alertes}"></div>
+                <form th:action="@{/register}" th:object="${form}" method="post" novalidate>
+                    <input type="hidden" th:field="*{role}">
+                    <div class="mb-3" th:if="${form.role.name() == 'ENTREPRISE'}">
+                        <label class="form-label" for="nomEntreprise">Nom de l'entreprise</label>
+                        <input type="text" th:field="*{nomEntreprise}" class="form-control" th:errorclass="is-invalid"
+                               placeholder="Nom de votre entreprise" autocomplete="organization">
+                        <div class="invalid-feedback" th:errors="*{nomEntreprise}"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="nom">Nom</label>
+                            <input type="text" th:field="*{nom}" class="form-control" th:errorclass="is-invalid"
+                                   autocomplete="family-name">
+                            <div class="invalid-feedback" th:errors="*{nom}"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="prenom">Prénom</label>
+                            <input type="text" th:field="*{prenom}" class="form-control" th:errorclass="is-invalid"
+                                   autocomplete="given-name">
+                            <div class="invalid-feedback" th:errors="*{prenom}"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" th:field="*{email}" class="form-control" th:errorclass="is-invalid"
+                               placeholder="nom@exemple.com" autocomplete="email">
+                        <div class="invalid-feedback" th:errors="*{email}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="telephone">Téléphone (facultatif)</label>
+                        <input type="tel" th:field="*{telephone}" class="form-control"
+                               placeholder="+212 6 00 00 00 00" autocomplete="tel">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="motDePasse">Mot de passe</label>
+                            <input type="password" th:field="*{motDePasse}" class="form-control" th:errorclass="is-invalid"
+                                   autocomplete="new-password">
+                            <div class="invalid-feedback" th:errors="*{motDePasse}"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="confirmation">Confirmation</label>
+                            <input type="password" th:field="*{confirmation}" class="form-control" th:errorclass="is-invalid"
+                                   autocomplete="new-password">
+                            <div class="invalid-feedback" th:errors="*{confirmation}"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        Créer mon compte <i class="bi bi-arrow-right"></i>
+                    </button>
+                </form>
+
+                <p class="auth-register-switch">Vous n'avez pas choisi le bon profil ? <a th:href="@{/register}">Changer de profil</a></p>
+                <p class="auth-register-login">Déjà inscrit(e) ? <a th:href="@{/login}">Se connecter</a></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

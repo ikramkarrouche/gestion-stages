@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Entreprises qui recrutent')}"></head>
+<body class="bg-light company-directory-page">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <header class="directory-heading directory-heading-public">
+        <div>
+            <span class="workspace-eyebrow">Employeurs partenaires</span>
+            <h1>Entreprises qui recrutent des stagiaires au Maroc</h1>
+            <p>Parcourez les entreprises vérifiées et repérez celles qui proposent des opportunités en ce moment.</p>
+        </div>
+        <a th:if="${utilisateurConnecte == null}" th:href="@{/register/entreprise}" class="btn btn-primary">
+            <i class="bi bi-building-add"></i> Présenter mon entreprise
+        </a>
+        <a th:if="${utilisateurConnecte != null and utilisateurConnecte.role.name() == 'ENTREPRISE'}"
+           th:href="@{/entreprise/offres/nouvelle}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Publier une offre
+        </a>
+    </header>
+
+    <form th:action="@{/entreprises}" method="get" class="directory-filter-card public-company-filter">
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-6">
+                <label for="motCle" class="form-label">Rechercher une entreprise</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input id="motCle" name="motCle" class="form-control" th:value="${motCle}"
+                           placeholder="Nom ou activité de l'entreprise">
+                </div>
+            </div>
+            <div class="col-sm-7 col-lg-3">
+                <label for="secteur" class="form-label">Secteur d'activité</label>
+                <select id="secteur" name="secteur" class="form-select">
+                    <option value="">Tous les secteurs</option>
+                    <option th:each="s : ${secteurs}" th:value="${s}" th:text="${s}" th:selected="${s == secteur}"></option>
+                </select>
+            </div>
+            <div class="col-sm-5 col-lg-2">
+                <div class="form-check company-recruiting-filter">
+                    <input id="recrute" name="recrute" type="checkbox" value="true" class="form-check-input"
+                           th:checked="${recrute}">
+                    <label class="form-check-label" for="recrute">En train de recruter</label>
+                </div>
+            </div>
+            <div class="col-lg-1 d-grid">
+                <button class="btn btn-primary" type="submit" aria-label="Rechercher"><i class="bi bi-arrow-right"></i></button>
+            </div>
+        </div>
+    </form>
+
+    <section class="directory-results">
+        <div class="directory-results-heading">
+            <h2>Employeurs vérifiés</h2>
+            <span class="offer-count" th:text="|${#lists.size(entreprises)} entreprise(s)|">0 entreprise</span>
+        </div>
+        <div class="row g-4" th:if="${!#lists.isEmpty(entreprises)}">
+            <div class="col-md-6 col-xl-4" th:each="entreprise : ${entreprises}">
+                <div th:replace="~{fragments/cards :: entrepriseCard(${entreprise})}"></div>
+            </div>
+        </div>
+        <div th:if="${#lists.isEmpty(entreprises)}" class="directory-empty-state">
+            <span><i class="bi bi-buildings"></i></span>
+            <h3>Aucune entreprise trouvée</h3>
+            <p>Essayez un autre mot-clé ou un autre secteur d'activité.</p>
+            <a th:href="@{/entreprises}" class="btn btn-outline-primary">Effacer les filtres</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

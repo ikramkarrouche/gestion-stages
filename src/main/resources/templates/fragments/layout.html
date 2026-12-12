@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<!-- ===== 1. En-tête ===== -->
+<head th:fragment="head(titre)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titre} + ' | StageHub'">StageHub</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+    <script th:src="@{/js/theme.js}"></script>
+</head>
+
+<body>
+
+<!-- ===== 2. Barre de navigation ===== -->
+<nav th:fragment="navbar" class="navbar navbar-expand-lg app-navbar">
+    <div class="container">
+        <a class="navbar-brand app-brand" th:href="${utilisateurConnecte != null ? '/dashboard' : '/'}">
+            <img th:src="@{/images/stagehub-logo.svg}" alt="" width="40" height="40">
+            <span>StageHub</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Ouvrir le menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav me-auto" th:if="${utilisateurConnecte == null}">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/entreprises}"
+                       th:classappend="${#strings.startsWith(currentUri, '/entreprises')} ? 'active' : ''"
+                       th:attr="aria-current=${#strings.startsWith(currentUri, '/entreprises') ? 'page' : null}">Entreprises</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav me-auto" th:if="${utilisateurConnecte != null}"
+                th:switch="${utilisateurConnecte.role.name()}">
+
+                <th:block th:case="'ADMIN'">                 <!-- Personne 1 -->
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin}"
+                                           th:classappend="${currentUri == '/admin'} ? 'active' : ''"
+                                           th:attr="aria-current=${currentUri == '/admin' ? 'page' : null}">Tableau de bord</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/utilisateurs}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/admin/utilisateurs')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/admin/utilisateurs') ? 'page' : null}">Utilisateurs</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/entreprises}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/admin/entreprises')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/admin/entreprises') ? 'page' : null}">Entreprises</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/categories}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/admin/categories')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/admin/categories') ? 'page' : null}">Catégories</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/admin/offres}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/admin/offres')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/admin/offres') ? 'page' : null}">Offres</a></li>
+                </th:block>
+
+                <th:block th:case="'ENTREPRISE'">            <!-- Personne 2 -->
+                    <li class="nav-item"><a class="nav-link" th:href="@{/entreprise}"
+                                           th:classappend="${currentUri == '/entreprise'} ? 'active' : ''"
+                                           th:attr="aria-current=${currentUri == '/entreprise' ? 'page' : null}">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/entreprise/profil}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/entreprise/profil')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/entreprise/profil') ? 'page' : null}">Mon profil</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/entreprise/offres}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/entreprise/offres')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/entreprise/offres') ? 'page' : null}">Mes offres</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/entreprise/stagiaires}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/entreprise/stagiaires')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/entreprise/stagiaires') ? 'page' : null}">Profils stagiaires</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/entreprise/stages}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/entreprise/stages')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/entreprise/stages') ? 'page' : null}">Stages suivis</a></li>
+                </th:block>
+
+                <th:block th:case="'ETUDIANT'">              <!-- Personnes 3 et 4 -->
+                    <li class="nav-item"><a class="nav-link" th:href="@{/etudiant}"
+                                           th:classappend="${currentUri == '/etudiant'} ? 'active' : ''"
+                                           th:attr="aria-current=${currentUri == '/etudiant' ? 'page' : null}">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/etudiant/profil}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/etudiant/profil')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/etudiant/profil') ? 'page' : null}">Mon profil</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/etudiant/offres}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/etudiant/offres')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/etudiant/offres') ? 'page' : null}">Offres</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/etudiant/favoris}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/etudiant/favoris')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/etudiant/favoris') ? 'page' : null}">Mes favoris</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/entreprises}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/entreprises')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/entreprises') ? 'page' : null}">Entreprises</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/etudiant/candidatures}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/etudiant/candidatures')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/etudiant/candidatures') ? 'page' : null}">Mes candidatures</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/etudiant/stage}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/etudiant/stage')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/etudiant/stage') ? 'page' : null}">Mon stage</a></li>
+                </th:block>
+
+                <th:block th:case="'RESPONSABLE'">           <!-- Personne 4 -->
+                    <li class="nav-item"><a class="nav-link" th:href="@{/responsable}"
+                                           th:classappend="${currentUri == '/responsable'} ? 'active' : ''"
+                                           th:attr="aria-current=${currentUri == '/responsable' ? 'page' : null}">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/responsable/stages}"
+                                           th:classappend="${#strings.startsWith(currentUri, '/responsable/stages')} ? 'active' : ''"
+                                           th:attr="aria-current=${#strings.startsWith(currentUri, '/responsable/stages') ? 'page' : null}">Stages</a></li>
+                </th:block>
+            </ul>
+            <a th:if="${utilisateurConnecte != null}" class="nav-link notification-nav-link"
+               th:href="@{/notifications}"
+               th:classappend="${#strings.startsWith(currentUri, '/notifications')} ? 'active' : ''"
+               th:attr="aria-current=${#strings.startsWith(currentUri, '/notifications') ? 'page' : null}">
+                <i class="bi bi-bell"></i> Notifications
+                <span th:if="${notificationsNonLues > 0}" class="notification-nav-count"
+                      th:text="${notificationsNonLues}">1</span>
+            </a>
+            <span th:if="${utilisateurConnecte != null}" class="navbar-text text-white me-3">
+                <i class="bi bi-person-circle"></i>
+                <span th:text="${utilisateurConnecte.prenom + ' ' + utilisateurConnecte.nom}">Nom</span>
+            </span>
+            <form th:if="${utilisateurConnecte != null}" th:action="@{/logout}" method="post" class="d-flex">
+                <button type="submit" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-box-arrow-right"></i> Déconnexion
+                </button>
+            </form>
+            <div th:if="${utilisateurConnecte == null}" class="d-flex align-items-center gap-2 ms-lg-auto">
+                <a class="nav-link app-nav-login" th:href="@{/login}">Connexion</a>
+                <a class="btn btn-primary app-nav-signup" th:href="@{/register}">Créer un compte</a>
+            </div>
+        </div>
+        <button type="button" class="btn btn-outline-secondary theme-toggle"
+                data-theme-toggle aria-pressed="false" aria-label="Activer le mode sombre">
+            <i class="bi bi-moon-fill" aria-hidden="true"></i>
+            <span class="visually-hidden">Mode sombre</span>
+        </button>
+    </div>
+</nav>
+
+<!-- ===== 3. Messages de succès et d'erreur ===== -->
+<div th:fragment="alertes">
+    <div th:if="${succes}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${succes}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${erreur}" class="alert alert-danger alert-dismissible fade show">
+        <span th:text="${erreur}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+</div>
+
+<!-- ===== 4. Pied de page (contient aussi le JavaScript de Bootstrap) ===== -->
+<footer th:fragment="footer" class="app-footer text-center py-4 mt-5">
+    <small>© 2026 StageHub. Tous droits réservés.</small>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</footer>
+
+</body>
+</html>

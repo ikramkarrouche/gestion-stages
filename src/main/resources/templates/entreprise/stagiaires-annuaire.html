@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Stagiaires disponibles')}"></head>
+<body class="bg-light workspace-page company-page candidate-directory">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <header class="directory-heading">
+        <div>
+            <span class="workspace-eyebrow">Talents en recherche</span>
+            <h1>Stagiaires et jeunes diplômés disponibles au Maroc</h1>
+            <p>Découvrez des profils qui ont choisi de se rendre visibles aux entreprises vérifiées.</p>
+        </div>
+        <div class="directory-heading-actions" th:if="${entrepriseValidee}">
+            <a th:href="@{/tarifs}" class="btn btn-outline-primary"><i class="bi bi-tag"></i> Voir les tarifs</a>
+            <a th:href="@{/entreprise/offres/nouvelle}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Publier une offre</a>
+        </div>
+    </header>
+
+    <div th:unless="${entrepriseValidee}" class="alert alert-warning directory-validation-alert">
+        <i class="bi bi-shield-lock"></i>
+        <span>La consultation des profils est réservée aux entreprises vérifiées. Votre compte sera accessible dès validation par l’administration.</span>
+    </div>
+
+    <form th:if="${entrepriseValidee}" th:action="@{/entreprise/stagiaires}" method="get" class="directory-filter-card">
+        <div class="directory-filter-title">
+            <span class="directory-filter-icon"><i class="bi bi-funnel"></i></span>
+            <div>
+                <h2>Filtrer les profils</h2>
+                <p>Affinez votre recherche selon vos besoins.</p>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <label for="motCle" class="form-label">Mot-clé</label>
+                <input id="motCle" name="motCle" class="form-control" th:value="${motCle}"
+                       placeholder="Nom, établissement, compétence...">
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label for="domaine" class="form-label">Domaine</label>
+                <select id="domaine" name="domaine" class="form-select">
+                    <option value="">Tous les domaines</option>
+                    <option th:each="d : ${domaines}" th:value="${d}" th:text="${d}" th:selected="${d == domaine}"></option>
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <label for="niveauEtudes" class="form-label">Niveau d'études</label>
+                <select id="niveauEtudes" name="niveauEtudes" class="form-select">
+                    <option value="">Tous les niveaux</option>
+                    <option th:each="n : ${niveaux}" th:value="${n}" th:text="${n}" th:selected="${n == niveauEtudes}"></option>
+                </select>
+            </div>
+            <div class="col-sm-8 col-lg-2">
+                <label for="ville" class="form-label">Ville</label>
+                <input id="ville" name="ville" class="form-control" th:value="${ville}" placeholder="Ex : Rabat">
+            </div>
+            <div class="col-sm-4 col-lg-1 d-flex align-items-end">
+                <button class="btn btn-primary directory-filter-submit w-100" type="submit" aria-label="Rechercher des stagiaires">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <section th:if="${entrepriseValidee}" class="directory-results">
+        <div class="directory-results-heading">
+            <h2>Profils disponibles</h2>
+            <span class="offer-count" th:text="|${#lists.size(stagiaires)} profil(s)|">0 profil</span>
+        </div>
+        <div class="row g-4" th:if="${!#lists.isEmpty(stagiaires)}">
+            <div class="col-md-6 col-xl-4" th:each="profil : ${stagiaires}">
+                <div th:replace="~{fragments/cards :: stagiaireCard(${profil})}"></div>
+            </div>
+        </div>
+        <div th:if="${#lists.isEmpty(stagiaires)}" class="directory-empty-state">
+            <span><i class="bi bi-search"></i></span>
+            <h3>Aucun profil ne correspond à ces critères</h3>
+            <p>Essayez de modifier les filtres ou revenez plus tard.</p>
+            <a th:href="@{/entreprise/stagiaires}" class="btn btn-outline-primary">Effacer les filtres</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

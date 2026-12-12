@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Offre de stage')}"></head>
+<body class="bg-light workspace-page company-page company-offer-form">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container" style="max-width: 800px;">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <header class="workspace-page-heading">
+        <div>
+            <span class="workspace-eyebrow">Recrutement</span>
+            <h1 class="h3" th:text="${offreId == null} ? 'Nouvelle offre' : 'Modifier l\'offre'">Offre</h1>
+            <p>Décrivez clairement la mission pour aider les étudiants à se projeter.</p>
+        </div>
+        <span class="workspace-heading-icon"><i class="bi bi-file-earmark-plus"></i></span>
+    </header>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="${offreId == null} ? @{/entreprise/offres} : @{/entreprise/offres/{id}(id=${offreId})}"
+                  th:object="${form}" method="post" novalidate>
+
+                <div class="mb-3">
+                    <label class="form-label">Titre du stage</label>
+                    <input type="text" th:field="*{titre}" class="form-control" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{titre}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea th:field="*{description}" class="form-control" rows="6" th:errorclass="is-invalid"></textarea>
+                    <div class="invalid-feedback" th:errors="*{description}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Compétences requises</label>
+                    <textarea th:field="*{competencesRequises}" class="form-control" rows="2"
+                              placeholder="Ex : Java, Spring Boot, SQL" th:errorclass="is-invalid"></textarea>
+                    <div class="invalid-feedback" th:errors="*{competencesRequises}"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Type</label>
+                        <select th:field="*{type}" class="form-select" th:errorclass="is-invalid">
+                            <option value="">— Choisir —</option>
+                            <option th:each="t : ${types}" th:value="${t}" th:text="${t}"></option>
+                        </select>
+                        <div class="invalid-feedback" th:errors="*{type}"></div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Mode de travail</label>
+                        <select th:field="*{modeTravail}" class="form-select" th:errorclass="is-invalid">
+                            <option value="">— Choisir —</option>
+                            <option th:each="mode : ${modesTravail}" th:value="${mode}"
+                                    th:text="${mode.name() == 'SUR_SITE' ? 'Sur site' : (mode.name() == 'TELETRAVAIL' ? 'Télétravail' : 'Hybride')}"></option>
+                        </select>
+                        <div class="invalid-feedback" th:errors="*{modeTravail}"></div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Durée (mois)</label>
+                        <input type="number" th:field="*{dureeMois}" class="form-control" min="1" max="12" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{dureeMois}"></div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Date de début</label>
+                        <input type="date" th:field="*{dateDebut}" class="form-control" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{dateDebut}"></div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Localisation</label>
+                        <input type="text" th:field="*{localisation}" class="form-control" placeholder="Ville" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{localisation}"></div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Domaine</label>
+                        <select th:field="*{categorieId}" class="form-select">
+                            <option value="">— Aucun —</option>
+                            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.nom}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Rémunération (MAD / mois)</label>
+                        <input type="number" th:field="*{remuneration}" class="form-control" min="0" step="0.01"
+                               placeholder="Facultative" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{remuneration}"></div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Niveau d'études recommandé</label>
+                    <select th:field="*{niveauEtudes}" class="form-select">
+                        <option value="">Tous niveaux</option>
+                        <option th:each="niveau : ${ {'Bac+2', 'Bac+3', 'Bac+4', 'Bac+5', 'Bac+6'} }"
+                                th:value="${niveau}" th:text="${niveau}"></option>
+                    </select>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Enregistrer</button>
+                    <a th:href="@{/entreprise/offres}" class="btn btn-outline-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

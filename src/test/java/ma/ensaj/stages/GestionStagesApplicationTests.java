@@ -1,4 +1,4 @@
-package ma.ensaj.gestion_stages;
+package ma.ensaj.stages;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -9,5 +9,4 @@ class GestionStagesApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
 }

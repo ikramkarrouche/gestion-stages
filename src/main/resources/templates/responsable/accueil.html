@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Espace responsable pédagogique')}"></head>
+<body class="bg-light workspace-page supervisor-page supervisor-dashboard">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <header class="workspace-welcome">
+        <span class="workspace-eyebrow">Espace pédagogique</span>
+        <h1 class="h2">Bienvenue, <span th:text="${utilisateurConnecte.prenom}">Responsable</span></h1>
+        <p>Accompagnez les étudiants et suivez le bon déroulement de leurs stages.</p>
+    </header>
+
+    <section class="card supervisor-dashboard-card">
+        <div class="card-body">
+            <div class="supervisor-dashboard-icon"><i class="bi bi-journal-check"></i></div>
+            <div>
+                <span class="workspace-eyebrow">Suivi des stages</span>
+                <h2 class="h4">Gardez un œil sur les parcours étudiants</h2>
+                <p>Consultez les périodes, les activités déclarées et les rapports déposés pour accompagner chaque étudiant.</p>
+                <a th:href="@{/responsable/stages}" class="btn btn-primary">
+                    Accéder aux stages <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

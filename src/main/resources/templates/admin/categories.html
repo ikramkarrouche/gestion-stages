@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Catégories')}"></head>
+<body class="bg-light workspace-page admin-page admin-categories">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container" style="max-width: 800px;">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <h1 class="h3 mb-4">Catégories de stages</h1>
+
+    <!-- Ajouter une catégorie -->
+    <form th:action="@{/admin/categories}" method="post" class="d-flex gap-2 mb-4">
+        <input name="nom" class="form-control" placeholder="Nouvelle catégorie" required>
+        <button type="submit" class="btn btn-primary text-nowrap"><i class="bi bi-plus-lg"></i> Ajouter</button>
+    </form>
+
+    <div class="card shadow-sm">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex gap-2 align-items-center" th:each="c : ${categories}">
+                <!-- Renommer -->
+                <form th:action="@{/admin/categories/{id}/renommer(id=${c.id})}" method="post" class="d-flex gap-2 flex-grow-1">
+                    <input name="nom" class="form-control form-control-sm" th:value="${c.nom}" required>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Renommer</button>
+                </form>
+                <!-- Supprimer -->
+                <form th:action="@{/admin/categories/{id}/supprimer(id=${c.id})}" method="post"
+                      onsubmit="return confirm('Supprimer cette catégorie ?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

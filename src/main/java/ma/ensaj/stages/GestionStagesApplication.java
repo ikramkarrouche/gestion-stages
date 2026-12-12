@@ -1,4 +1,4 @@
-package ma.ensaj.gestion_stages;
+package ma.ensaj.stages;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class GestionStagesApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(GestionStagesApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(GestionStagesApplication.class, args);
+    }
 
 }

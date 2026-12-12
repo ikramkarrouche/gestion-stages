@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mon profil')}"></head>
+<body class="bg-light workspace-page student-page student-profile">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: alertes}"></div>
+    <header class="workspace-page-heading">
+        <div>
+            <span class="workspace-eyebrow">Votre profil professionnel</span>
+            <h1 class="h3">Mon profil</h1>
+            <p>Présentez vos compétences et gardez vos informations et votre CV à jour.</p>
+        </div>
+        <span class="workspace-heading-icon workspace-heading-gold"><i class="bi bi-person-vcard"></i></span>
+    </header>
+
+    <div class="row g-4">
+        <!-- Colonne de gauche : photo, CV, compétences -->
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body text-center">
+                    <img th:if="${profil.photo}" th:src="@{${profil.photo}}" alt="Photo"
+                         class="rounded-circle mb-3" style="width: 120px; height: 120px; object-fit: cover;">
+                    <div th:unless="${profil.photo}" class="mb-3">
+                        <i class="bi bi-person-circle text-secondary" style="font-size: 6rem;"></i>
+                    </div>
+                    <h2 class="h5 mb-1" th:text="${profil.utilisateur.prenom + ' ' + profil.utilisateur.nom}">Nom</h2>
+                    <p class="text-muted small mb-3" th:text="${profil.utilisateur.email}">email</p>
+                    <a th:if="${profil.cv}" th:href="@{${profil.cv}}" target="_blank" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-file-earmark-pdf"></i> Voir mon CV
+                    </a>
+                    <p th:unless="${profil.cv}" class="text-muted small mb-0">Aucun CV déposé</p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6 mb-3">Mes compétences</h2>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <form th:each="c : ${profil.competences}" method="post"
+                              th:action="@{/etudiant/profil/competences/{id}/supprimer(id=${c.id})}">
+                            <button type="submit" class="btn btn-sm btn-light border" title="Retirer">
+                                <span th:text="${c.nom}">Java</span> <i class="bi bi-x"></i>
+                            </button>
+                        </form>
+                        <span th:if="${profil.competences.isEmpty()}" class="text-muted small">Aucune compétence</span>
+                    </div>
+                    <form th:action="@{/etudiant/profil/competences}" method="post" class="d-flex gap-2">
+                        <input name="nom" class="form-control form-control-sm" placeholder="Ex : Java, SQL" required>
+                        <button type="submit" class="btn btn-sm btn-primary">Ajouter</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Colonne de droite : formulaire -->
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form th:action="@{/etudiant/profil}" method="post" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nom</label>
+                                <input name="nom" class="form-control" th:value="${profil.utilisateur.nom}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prénom</label>
+                                <input name="prenom" class="form-control" th:value="${profil.utilisateur.prenom}" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Téléphone</label>
+                            <input name="telephone" class="form-control" th:value="${profil.utilisateur.telephone}">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label class="form-label">Formation</label>
+                                <input name="formation" class="form-control" th:value="${profil.formation}"
+                                       placeholder="Ex : Cycle ingénieur ISIC, ENSAJ">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Niveau d'études</label>
+                                <select name="niveauEtudes" class="form-select">
+                                    <option value="">—</option>
+                                    <option th:each="n : ${ {'Bac+1','Bac+2','Bac+3','Bac+4','Bac+5'} }"
+                                            th:value="${n}" th:text="${n}" th:selected="${n == profil.niveauEtudes}"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Établissement</label>
+                                <input name="etablissement" class="form-control" th:value="${profil.etablissement}"
+                                       placeholder="Ex : ENSAJ">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Spécialité / domaine</label>
+                                <input name="specialite" class="form-control" th:value="${profil.specialite}"
+                                       placeholder="Ex : Informatique, Finance">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ville</label>
+                                <input name="ville" class="form-control" th:value="${profil.ville}" placeholder="Ex : Casablanca">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Disponibilité</label>
+                                <input name="disponibilite" class="form-control" th:value="${profil.disponibilite}"
+                                       placeholder="Ex : Dès juillet 2026">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Type de stage recherché</label>
+                            <select name="typeStageRecherche" class="form-select">
+                                <option value="">Choisir un type</option>
+                                <option value="OBSERVATION" th:selected="${profil.typeStageRecherche == 'OBSERVATION'}">Stage d'observation</option>
+                                <option value="TECHNIQUE" th:selected="${profil.typeStageRecherche == 'TECHNIQUE'}">Stage technique</option>
+                                <option value="PFE" th:selected="${profil.typeStageRecherche == 'PFE'}">Projet de fin d'études (PFE)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="descriptionProfil">À propos de votre profil</label>
+                            <textarea id="descriptionProfil" name="description" class="form-control" rows="4" maxlength="1200"
+                                      placeholder="Présentez vos objectifs, vos compétences et le stage recherché."
+                                      th:text="${profil.description}"></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input id="mobilite" name="mobilite" value="true" type="checkbox" class="form-check-input"
+                                   th:checked="${profil.mobilite}">
+                            <label class="form-check-label" for="mobilite">Je suis mobile dans d'autres villes</label>
+                        </div>
+                        <div class="profile-visibility-control mb-3">
+                            <div class="form-check">
+                                <input id="visibleAuxEntreprises" name="visibleAuxEntreprises" value="true" type="checkbox"
+                                       class="form-check-input" th:checked="${profil.visibleAuxEntreprises}">
+                                <label class="form-check-label fw-semibold" for="visibleAuxEntreprises">
+                                    Rendre mon profil visible aux entreprises vérifiées
+                                </label>
+                            </div>
+                            <p class="form-text mb-0 mt-2">Seuls les comptes entreprise validés pourront voir votre profil. Votre email et votre CV ne seront pas affichés.</p>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Photo (JPG ou PNG)</label>
+                                <input type="file" name="photo" class="form-control" accept="image/png, image/jpeg">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">CV (PDF, 5 Mo maximum)</label>
+                                <input type="file" name="cv" class="form-control" accept="application/pdf">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Enregistrer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

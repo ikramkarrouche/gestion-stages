@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<form id="offerSearchForm" th:fragment="searchBar" th:action="@{/etudiant/offres}" method="get" class="offer-search-bar">
+    <label for="offerKeyword" class="visually-hidden">Mot-clé</label>
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <input id="offerKeyword" name="motCle" class="form-control" placeholder="Poste, entreprise ou compétence"
+           th:value="${motCle}">
+    <button class="btn btn-primary" type="submit">Rechercher</button>
+</form>
+
+<aside th:fragment="filterSidebar" class="offer-filter-sidebar">
+    <div class="offer-sidebar-heading">
+        <h2><i class="bi bi-sliders"></i> Filtres</h2>
+        <a th:href="@{/etudiant/offres}" class="small">Réinitialiser</a>
+    </div>
+
+    <label class="form-label" for="filterCategory">Domaine</label>
+    <select id="filterCategory" name="categorieId" form="offerSearchForm" class="form-select">
+        <option value="">Tous les domaines</option>
+        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.nom}"
+                th:selected="${c.id == categorieId}"></option>
+    </select>
+
+    <label class="form-label" for="filterType">Type de stage</label>
+    <select id="filterType" name="type" form="offerSearchForm" class="form-select">
+        <option value="">Tous les types</option>
+        <option th:each="stageType : ${types}" th:value="${stageType}" th:text="${stageType}"
+                th:selected="${stageType == type}"></option>
+    </select>
+
+    <label class="form-label" for="filterCity">Ville</label>
+    <input id="filterCity" name="localisation" form="offerSearchForm" class="form-control"
+           placeholder="Ex. Casablanca" th:value="${localisation}">
+
+    <label class="form-label" for="filterWorkMode">Mode de travail</label>
+    <select id="filterWorkMode" name="modeTravail" form="offerSearchForm" class="form-select">
+        <option value="">Tous les modes</option>
+        <option th:each="mode : ${modesTravail}" th:value="${mode}"
+                th:text="${mode.name() == 'SUR_SITE' ? 'Sur site' : (mode.name() == 'TELETRAVAIL' ? 'Télétravail' : 'Hybride')}"
+                th:selected="${mode == modeTravail}"></option>
+    </select>
+
+    <label class="form-label" for="filterDuration">Durée maximale</label>
+    <select id="filterDuration" name="dureeMax" form="offerSearchForm" class="form-select">
+        <option value="">Toutes les durées</option>
+        <option value="2" th:selected="${dureeMax == 2}">2 mois</option>
+        <option value="3" th:selected="${dureeMax == 3}">3 mois</option>
+        <option value="4" th:selected="${dureeMax == 4}">4 mois</option>
+        <option value="6" th:selected="${dureeMax == 6}">6 mois</option>
+        <option value="12" th:selected="${dureeMax == 12}">12 mois</option>
+    </select>
+
+    <label class="form-label" for="filterLevel">Niveau d'études</label>
+    <select id="filterLevel" name="niveauEtudes" form="offerSearchForm" class="form-select">
+        <option value="">Tous les niveaux</option>
+        <option th:each="niveau : ${niveauxEtudes}" th:value="${niveau}" th:text="${niveau}"
+                th:selected="${niveau == niveauEtudes}"></option>
+    </select>
+
+    <label class="form-label" for="filterCompany">Entreprise</label>
+    <input id="filterCompany" name="nomEntreprise" form="offerSearchForm" class="form-control"
+           placeholder="Nom de l'entreprise" th:value="${nomEntreprise}">
+    <button type="submit" form="offerSearchForm" class="btn btn-primary w-100 mt-3">
+        Appliquer les filtres
+    </button>
+</aside>
+
+<article th:fragment="internshipCard(offre)" class="internship-card">
+    <div class="internship-card-logo">
+        <img th:if="${offre.entreprise.logo != null and !#strings.isEmpty(offre.entreprise.logo)}"
+             th:src="@{${offre.entreprise.logo}}" th:alt="|Logo ${offre.entreprise.nomEntreprise}|">
+        <i th:unless="${offre.entreprise.logo != null and !#strings.isEmpty(offre.entreprise.logo)}"
+           class="bi bi-building" aria-hidden="true"></i>
+    </div>
+
+    <div class="internship-card-content">
+        <div class="internship-card-title-row">
+            <div>
+                <h2 class="h5"><a th:href="@{/etudiant/offres/{id}(id=${offre.id})}" th:text="${offre.titre}">Titre du stage</a></h2>
+                <p class="internship-company-name" th:text="${offre.entreprise.nomEntreprise}">Entreprise</p>
+            </div>
+            <span class="internship-type" th:text="${offre.type}">PFE</span>
+        </div>
+        <p class="internship-description" th:text="${offre.description}">Description de l'offre</p>
+        <div class="internship-meta">
+            <span><i class="bi bi-geo-alt"></i><span th:text="${offre.localisation}">Ville</span></span>
+            <span><i class="bi bi-laptop"></i>
+                <span th:text="${offre.modeTravail == null ? 'Mode à préciser' : (offre.modeTravail.name() == 'SUR_SITE' ? 'Sur site' : (offre.modeTravail.name() == 'TELETRAVAIL' ? 'Télétravail' : 'Hybride'))}">Mode</span>
+            </span>
+            <span><i class="bi bi-clock"></i><span th:text="|${offre.dureeMois} mois|">Durée</span></span>
+            <span th:if="${offre.niveauEtudes}"><i class="bi bi-mortarboard"></i><span th:text="${offre.niveauEtudes}">Niveau</span></span>
+            <span><i class="bi bi-calendar3"></i>
+                <span th:text="${#temporals.format(offre.datePublication, 'dd/MM/yyyy')}">Date</span>
+            </span>
+        </div>
+        <div class="internship-card-footer">
+            <strong th:text="${offre.remuneration != null ? #numbers.formatDecimal(offre.remuneration, 1, 'POINT', 0, 'COMMA') + ' MAD / mois' : 'Rémunération à discuter'}">
+                Rémunération
+            </strong>
+            <div class="internship-card-actions">
+                <form th:action="@{/etudiant/favoris/{id}(id=${offre.id})}" method="post">
+                    <input type="hidden" name="retour" th:value="${sourceFavoris != null and sourceFavoris ? 'favoris' : 'offres'}">
+                    <button type="submit" class="btn btn-sm btn-outline-secondary internship-favorite-button"
+                            th:attr="aria-label=${favoris != null and favoris.contains(offre.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}">
+                        <i class="bi" th:classappend="${favoris != null and favoris.contains(offre.id)} ? 'bi-heart-fill text-danger' : 'bi-heart'"></i>
+                    </button>
+                </form>
+                <a th:href="@{/etudiant/offres/{id}(id=${offre.id})}" class="btn btn-sm btn-outline-primary">Voir l'offre</a>
+            </div>
+        </div>
+    </div>
+</article>
+
+</body>
+</html>
